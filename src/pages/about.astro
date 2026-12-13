@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import Sparkle from '../components/Sparkle.astro';
+import { site } from '../data/site';
+---
+
+<Base title="About" description={`About ${site.name}`}>
+  <p class="eyebrow">About me</p>
+  <h1>Hey, I'm Jackie. <Sparkle size={36} /></h1>
+
+  <div class="prose">
+    <p class="lede">
+      I'm a senior software engineer in Seattle. I've spent over a decade building products people
+      use every day, from warehouse logistics to machine learning SaaS to the scheduling tools at
+      Calendly.
+    </p>
+
+    <!-- TODO(jackie): write this in your own voice. These are placeholders to react to. -->
+    <p>
+      I like work that sits where product and engineering meet. I like clean interfaces, systems
+      that are pleasant to maintain, and little moments of delight. Lately I've been thinking a lot
+      about agentic engineering: how to work alongside AI tools without losing the craft.
+    </p>
+    <p>
+      Off the clock you'll find me chasing perfection saves in Stardew Valley, ranking cozy sorting
+      games, keeping houseplants alive through Seattle winters, and running FIRE numbers for fun.
+    </p>
+
+    <h2>Now</h2>
+    <ul>
+      <li>🛠️ Rebuilding this website (hi!) and starting the first <a href="/side-quests/">side quests</a>.</li>
+      <li>🌾 Working on a Stardew Valley perfection run.</li>
+      <li>📖 Reading: <em>TODO</em></li>
+    </ul>
+
+    <h2>Also</h2>
+    <p>
+      Plant parent, Swiftie, cozy gamer, and occasional SoundCloud musician. Holder of one very
+      niche ML gamification patent.
+    </p>
+  </div>
+
+  <div class="card tint-lavender cta">
+    <p>Looking for the work history?</p>
+    <a class="btn primary" href="/work/">See my work →</a>
+  </div>
+</Base>
+
+<style>
+  .cta {
+    margin-top: 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .cta p { margin: 0; font-weight: 600; font-size: 1.15rem; }
+</style>

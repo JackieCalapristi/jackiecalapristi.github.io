@@ -1,0 +1,33 @@
+<button class="toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+  <span class="sun" aria-hidden="true">☀️</span>
+  <span class="moon" aria-hidden="true">🌙</span>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.toggle');
+  button?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  });
+</script>
+
+<style>
+  .toggle {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg-elevated);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 1.05rem;
+    transition: transform 0.2s ease;
+  }
+  .toggle:hover { transform: rotate(-12deg); }
+  .moon { display: none; }
+  :global([data-theme='dark']) .sun { display: none; }
+  :global([data-theme='dark']) .moon { display: inline; }
+</style>

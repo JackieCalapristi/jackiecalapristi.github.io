@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, socials } from '../data/site';
+---
+
+<Base title="Contact" description={`Get in touch with ${site.name}`}>
+  <p class="eyebrow">Contact me</p>
+  <h1>Let's talk 💌</h1>
+  <p class="lede">
+    Questions about a side quest, a coffee chat, or a sorting game recommendation are all welcome.
+  </p>
+
+  <div class="grid">
+    <a class="card tint-pink big" href={`mailto:${site.email}`}>
+      <span class="label">Email</span>
+      <span class="value">{site.email}</span>
+    </a>
+    {
+      socials.map((s, i) => (
+        <a
+          class:list={['card', ['tint-sky', 'tint-sage', 'tint-butter', 'tint-lavender'][i % 4]]}
+          href={s.href}
+          target="_blank"
+          rel="me noopener"
+        >
+          <span class="label">{s.label}</span>
+          <span class="value">↗</span>
+        </a>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  .grid {
+    margin-top: 3rem;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .big { grid-column: 1 / -1; }
+  .card { display: flex !important; flex-direction: column; gap: 0.4rem; min-height: 120px; justify-content: space-between; }
+  .label { font-family: var(--font-display); font-weight: 750; font-size: 1.4rem; }
+  .value { color: var(--ink-soft); word-break: break-all; }
+</style>

@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import QuestCard from '../../components/QuestCard.astro';
+import { quests, type QuestStatus } from '../../data/sideQuests';
+
+const order: QuestStatus[] = ['In progress', 'Next up', 'Planned', 'Someday'];
+const groups = order
+  .map((status) => ({ status, items: quests.filter((q) => q.status === status) }))
+  .filter((g) => g.items.length > 0);
+---
+
+<Base title="Side Quests" description="Experiments, tools, games, and data visualizations">
+  <p class="eyebrow">Experiments & personal projects</p>
+  <h1>Side Quests 🗺️</h1>
+  <p class="lede">
+    Small tools, data visualizations, and games I build for fun. Each one lives in its own repo.
+  </p>
+
+  {
+    groups.map((g) => (
+      <section class="section">
+        <h2>{g.status}</h2>
+        <div class="grid">
+          {g.items.map((q) => (
+            <QuestCard quest={q} big />
+          ))}
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+</style>

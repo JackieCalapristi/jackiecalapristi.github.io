@@ -1,0 +1,114 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Sparkle from '../components/Sparkle.astro';
+import QuestCard from '../components/QuestCard.astro';
+import PostList from '../components/PostList.astro';
+import { quests } from '../data/sideQuests';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 4);
+const featured = quests.filter((q) => q.featured);
+
+const timeline = [
+  { years: '2013–2015', text: 'Wrote warehouse software that helped get spinach and snowboards to your door.' },
+  { years: '2015–2017', text: 'Built ML SaaS features and picked up a patent along the way.' },
+  { years: '2017–20XX', text: 'Shipped product at 10,000ft and Luum, which were both later acquired.' }, // TODO(jackie): fill in the end year
+  { years: 'Now', text: 'Senior software engineer at Calendly, in Seattle.' },
+];
+---
+
+<Base>
+  <section class="hero">
+    <Sparkle class="s1" size={34} />
+    <Sparkle class="s2" size={20} delay={1.2} />
+    <p class="eyebrow">Software engineer · Seattle, WA</p>
+    <h1>Hi, I'm Jackie.<br /><span class="soft">I build things.</span></h1>
+    <p class="lede">
+      I make thoughtful software by day, and by night I go on side quests: cozy games, data
+      visualizations, and tiny tools that make life a little nicer.
+    </p>
+    <div class="ctas">
+      <a class="btn primary" href="/side-quests/">See the side quests →</a>
+      <a class="btn" href="/about/">More about me</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="visually-hidden">A brief timeline</h2>
+    <p class="eyebrow">A brief timeline</p>
+    <dl class="timeline">
+      {
+        timeline.map((t) => (
+          <div>
+            <dt class="mono">{t.years}</dt>
+            <dd>{t.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Side quests</h2>
+      <a href="/side-quests/">All quests →</a>
+    </div>
+    <div class="bento">
+      {featured.map((q, i) => <QuestCard quest={q} big={i === 0} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Latest writing</h2>
+      <a href="/blog/">All posts →</a>
+    </div>
+    <PostList posts={posts} />
+  </section>
+
+  <section class="section">
+    <div class="card tint-butter say-hi">
+      <div>
+        <h2>Say hi 👋</h2>
+        <p>Want to talk shop, swap Stardew strategies, or recommend a sorting game? I'd love to hear from you.</p>
+      </div>
+      <a class="btn primary" href="/contact/">Get in touch</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; padding-top: 1rem; }
+  .soft { color: var(--accent); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  :global(.s1) { position: absolute; right: 8%; top: 0; }
+  :global(.s2) { position: absolute; right: 22%; top: 34%; color: var(--ink) !important; }
+
+  .timeline { margin: 0; display: grid; gap: 0.6rem; }
+  .timeline div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; }
+  .timeline dt { padding-top: 0.15rem; }
+  .timeline dd { margin: 0; }
+
+  .bento {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .bento { grid-template-columns: 1fr 1fr; }
+    .bento > :global(.big) { grid-column: span 2; }
+  }
+
+  .say-hi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 2rem;
+  }
+  .say-hi h2 { margin-bottom: 0.3rem; }
+  .say-hi p { margin: 0; max-width: 42ch; }
+</style>

@@ -1,5 +1,14 @@
-node_modules
-build
-# Local Netlify folder
-.netlify
-dist
+# deps & build output
+node_modules/
+dist/
+.astro/
+
+# env
+.env
+.env.*
+
+# OS / editor junk
+.DS_Store
+*.dmg
+.vscode/
+.idea/

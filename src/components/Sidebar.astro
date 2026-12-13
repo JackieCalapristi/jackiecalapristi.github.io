@@ -1,0 +1,175 @@
+---
+import { nav, site, socials } from '../data/site';
+import ThemeToggle from './ThemeToggle.astro';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<aside class="sidebar">
+  <div class="top">
+    <a href="/" class="brand" aria-label={`${site.name}, home`}>
+      <span class="logo" aria-hidden="true">jc</span>
+      <span class="brand-name">jackie<span class="dot">.</span>dev</span>
+    </a>
+    <ThemeToggle />
+  </div>
+
+  <p class="blurb">
+    Hi, I'm <a href="/about/">Jackie</a>, a software engineer in Seattle who likes cozy games, data,
+    and plants. 🌿
+  </p>
+
+  <nav aria-label="Main">
+    <ul>
+      {
+        nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              <span class="icon" aria-hidden="true">{item.icon}</span>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <ul class="socials">
+    {socials.map((s) => (
+      <li><a href={s.href} rel="me noopener" target="_blank">{s.label}</a></li>
+    ))}
+    <li><a href="/rss.xml">RSS</a></li>
+  </ul>
+</aside>
+
+<style>
+  .sidebar {
+    position: sticky;
+    min-width: 0;
+    top: 0;
+    z-index: 20;
+    padding: 0.9rem 1.25rem;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: 1.15rem;
+  }
+
+  .logo {
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 12px 12px 12px 4px;
+    background: var(--ink);
+    color: var(--butter);
+    font-size: 0.95rem;
+    letter-spacing: -0.04em;
+    transform: rotate(-4deg);
+    transition: transform 0.2s ease;
+  }
+
+  .brand:hover .logo { transform: rotate(4deg) scale(1.06); }
+  .dot { color: var(--accent); }
+
+  .blurb,
+  .socials { display: none; }
+
+  nav ul {
+    list-style: none;
+    margin: 0.75rem -1.25rem 0;
+    padding: 0 1.25rem 0.2rem;
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 550;
+    font-size: 0.95rem;
+    transition: background 0.15s ease;
+  }
+
+  nav a:hover { background: var(--bg-elevated); }
+
+  nav a[aria-current='page'] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .icon { font-size: 1rem; }
+
+  @media (min-width: 960px) {
+    .sidebar {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 1.5rem;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      border-bottom: 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .blurb {
+      display: block;
+      margin: 1.5rem 0 1.25rem;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    nav ul {
+      flex-direction: column;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+    }
+
+    nav a { padding: 0.5rem 0.85rem; font-size: 1rem; }
+
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1rem;
+      list-style: none;
+      margin: auto 0 0;
+      padding: 0;
+      font-size: 0.85rem;
+    }
+
+    .socials a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+
+    .socials a:hover { color: var(--accent); }
+  }
+</style>
