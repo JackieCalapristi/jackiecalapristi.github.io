@@ -32,7 +32,7 @@ export const quests: Quest[] = [
     slug: 'should-i-take-vitamin-d',
     name: 'Should I Take Vitamin D?',
     emoji: '☀️',
-    tagline: 'Seattle daylight, charted. Plus one honest answer.',
+    tagline: 'Seattle daylight, charted.',
     description:
       'Daylight hours and sun angle for Seattle, every day, across the years. It shows when the sun is high enough for your skin to make vitamin D, and when it isn’t (spoiler: most of the winter).',
     status: 'Next up',
