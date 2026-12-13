@@ -1,7 +1,8 @@
 ---
 import { nav, site, socials } from '../data/site';
 import ThemeToggle from './ThemeToggle.astro';
-import { resumeUrl } from '../lib/resume';
+import { getResumeUrl } from '../lib/resume';
+const resumeUrl = getResumeUrl();
 
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));

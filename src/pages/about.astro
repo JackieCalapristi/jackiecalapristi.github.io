@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import Sparkle from '../components/Sparkle.astro';
 import { site } from '../data/site';
 import { quests } from '../data/sideQuests';
-import { resumeUrl } from '../lib/resume';
+import { getResumeUrl } from '../lib/resume';
+const resumeUrl = getResumeUrl();
 ---
 
 <Base title="About" description={`About ${site.name}`}>

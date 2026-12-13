@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { jobs, openSource } from '../data/work';
-import { resumeUrl } from '../lib/resume';
+import { getResumeUrl } from '../lib/resume';
+const resumeUrl = getResumeUrl();
 ---
 
 <Base title="Work" description="Professional work and open source">

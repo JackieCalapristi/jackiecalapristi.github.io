@@ -7,7 +7,8 @@ import { quests } from '../data/sideQuests';
 import { showSideQuests } from '../data/site';
 import { jobs } from '../data/work';
 import { externalPosts, talks } from '../data/appearances';
-import { resumeUrl } from '../lib/resume';
+import { getResumeUrl } from '../lib/resume';
+const resumeUrl = getResumeUrl();
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
 const featured = quests.filter((q) => q.featured);
