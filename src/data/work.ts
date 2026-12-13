@@ -72,7 +72,7 @@ export const jobs: Job[] = [
     years: 'Apr 2015 – Nov 2017',
     role: 'Software Development Engineer I',
     blurb:
-      'Built UIs for an AI/ML conversational SaaS platform for enterprise sales teams, ran the KPI reporting app leadership used in investor meetings, and earned a patent for human-to-AI cooperation in ML conversations.',
+      'Built UIs for an AI/ML conversational SaaS platform for enterprise sales teams, ran the KPI reporting app leadership used in investor meetings, and was named on two published patent applications for human-to-AI cooperation and gamification in ML conversations.',
     url: 'https://www.conversica.com/',
     color: 'lavender',
   },
