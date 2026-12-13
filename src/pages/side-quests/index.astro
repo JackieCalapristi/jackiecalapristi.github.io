@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import QuestCard from '../../components/QuestCard.astro';
 import { quests, type QuestStatus } from '../../data/sideQuests';
+import { showSideQuests } from '../../data/site';
 
 const order: QuestStatus[] = ['In progress', 'Next up', 'Planned', 'Someday'];
 const groups = order
@@ -9,7 +10,7 @@ const groups = order
   .filter((g) => g.items.length > 0);
 ---
 
-<Base title="Side Quests" description="Experiments, tools, games, and data visualizations">
+<Base title="Side Quests" description="Experiments, tools, games, and data visualizations" noindex={!showSideQuests}>
   <p class="eyebrow">Experiments & personal projects</p>
   <h1>Side Quests 🗺️</h1>
   <p class="lede">

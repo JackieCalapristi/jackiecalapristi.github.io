@@ -31,9 +31,11 @@ export type Talk = {
   description: string;
   event: string;
   eventUrl?: string;
-  url: string;
+  url?: string;
   youtubeId?: string;
   date: Date;
+  /** Overrides the formatted date, e.g. for recurring talks */
+  dateLabel?: string;
 };
 
 export const talks: Talk[] = [
@@ -44,6 +46,19 @@ export const talks: Talk[] = [
     event: 'Bellingham.Codes',
     url: 'https://www.youtube.com/watch?v=x6b4ANcIrdE',
     youtubeId: 'x6b4ANcIrdE',
-    date: new Date('2025-01-02'), // YouTube upload date — TODO(jackie): swap in the actual talk date
+    date: new Date('2025-01-15'), // résumé says January 2025
+  },
+  {
+    title: 'Machine Learning Panel',
+    description: 'Panelist talking about machine learning in industry with students and local professionals.',
+    event: 'Western IS Connection',
+    date: new Date('2018-04-15'),
+  },
+  {
+    title: 'Software Development in the Wild',
+    description: 'A recurring talk for Western Washington University MIS students on what software development looks like on the job. Given quarterly from 2014 to 2018.',
+    event: 'WWU MIS Department',
+    date: new Date('2014-09-15'),
+    dateLabel: '2014 – 2018',
   },
 ];

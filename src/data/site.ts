@@ -13,7 +13,10 @@ export const site = {
   resumePath: '/Jackie_Calapristi_Resume.pdf',
 };
 
-export const nav = [
+// Flip to true once the first side quest ships: shows the nav tab, home section, and indexes the page.
+export const showSideQuests = false;
+
+const allNav = [
   { href: '/', label: 'Home', icon: '🏡' },
   { href: '/about/', label: 'About', icon: '🌱' },
   { href: '/work/', label: 'Work', icon: '💼' },
@@ -21,6 +24,8 @@ export const nav = [
   { href: '/blog/', label: 'Blog', icon: '✍️' },
   { href: '/contact/', label: 'Contact', icon: '💌' },
 ];
+
+export const nav = allNav.filter((item) => showSideQuests || item.href !== '/side-quests/');
 
 export type Social = {
   label: string;

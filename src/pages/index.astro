@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Sparkle from '../components/Sparkle.astro';
 import QuestCard from '../components/QuestCard.astro';
 import { quests } from '../data/sideQuests';
+import { showSideQuests } from '../data/site';
 import { jobs } from '../data/work';
 import { externalPosts, talks } from '../data/appearances';
 import { resumeUrl } from '../lib/resume';
@@ -19,7 +20,9 @@ const latest = [
     where: undefined as string | undefined,
   })),
   ...externalPosts.map((p) => ({ title: p.title, href: p.url, date: p.pubDate, where: p.publication })),
-  ...talks.map((t) => ({ title: t.title, href: t.url, date: t.date, where: `Talk · ${t.event}` })),
+  ...talks
+    .filter((t) => t.url)
+    .map((t) => ({ title: t.title, href: t.url!, date: t.date, where: `Talk · ${t.event}` })),
 ]
   .sort((a, b) => b.date.valueOf() - a.date.valueOf())
   .slice(0, 5);
@@ -34,11 +37,12 @@ const fmt = (d: Date) =>
     <p class="eyebrow">Software engineer · Seattle, WA</p>
     <h1>Hi, I'm Jackie.<br /><span class="soft">I build things.</span></h1>
     <p class="lede">
-      I make thoughtful software by day, and by night I go on side quests: cozy games, data
-      visualizations, and tiny tools that make life a little nicer.
+      I build AI-powered products at Calendly by day. Outside of work I write about engineering,
+      give the occasional talk, and dream up side quests: cozy games, data visualizations, and tiny
+      tools.
     </p>
     <div class="ctas">
-      <a class="btn primary" href="/side-quests/">See the side quests →</a>
+      <a class="btn primary" href="/work/">See my work →</a>
       <a class="btn" href="/about/">More about me</a>
     </div>
   </section>
@@ -73,15 +77,19 @@ const fmt = (d: Date) =>
     </ol>
   </section>
 
+  {
+    showSideQuests && (
   <section class="section">
-    <div class="section-head">
-      <h2>Side quests</h2>
-      <a href="/side-quests/">All quests →</a>
-    </div>
-    <div class="bento">
-      {featured.map((q, i) => <QuestCard quest={q} big={i === 0} />)}
-    </div>
-  </section>
+        <div class="section-head">
+          <h2>Side quests</h2>
+          <a href="/side-quests/">All quests →</a>
+        </div>
+        <div class="bento">
+          {featured.map((q, i) => <QuestCard quest={q} big={i === 0} />)}
+        </div>
+      </section>
+    )
+  }
 
   <section class="section">
     <div class="section-head">
@@ -155,7 +163,7 @@ const fmt = (d: Date) =>
   .timeline p { margin: 0; color: var(--ink-soft); }
   .highlights { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.95rem; }
   @media (min-width: 640px) {
-    .timeline > li { grid-template-columns: 8rem 1fr; gap: 1rem; }
+    .timeline > li { grid-template-columns: 10.5rem 1fr; gap: 1rem; }
   }
 
   .latest { list-style: none; margin: 0; padding: 0; }

@@ -1,4 +1,4 @@
-// TODO(jackie): double-check titles, dates, and the Calendly blurb.
+// Source: 2026 résumé.
 export type Job = {
   company: string;
   years: string;
@@ -13,59 +13,76 @@ export type Job = {
 export const jobs: Job[] = [
   {
     company: 'Calendly',
-    years: '20XX – now',
-    role: 'Senior Software Engineer',
+    years: 'Mar 2025 – now',
+    role: 'Senior Full Stack Engineer',
     blurb:
-      'Building scheduling tools that millions of people use to find time with each other. (Placeholder: add your team and favorite things you have shipped.)',
+      'Leading development of an AI-powered email composer that brings LLMs into the 5M+ emails Calendly sends every day, including a Gmail integration that sends AI-drafted emails from users’ own accounts. I also mentor four engineers and teach teams how to work with AI tools.',
     url: 'https://calendly.com',
     highlights: [
+      { text: 'Built CRM features behind 1M+ daily meeting bookings for 20M+ users' },
+      { text: 'Won the CEO-selected hackathon prize with an AI lead-scoring and upsell tool' },
       {
-        text: 'Wrote “What Agentic Engineering Looks Like in Practice” for the Calendly blog',
+        text: 'Wrote “What Agentic Engineering Looks Like in Practice”',
         url: 'https://calendly.com/blog/what-agentic-engineering-looks-like-in-practice',
       },
       {
-        text: 'Wrote “The Rise of Product-First Engineering in the AI Era” for the Calendly blog',
+        text: 'Wrote “The Rise of Product-First Engineering in the AI Era”',
         url: 'https://calendly.com/blog/the-rise-of-product-first-engineering-in-the-ai-era',
       },
     ],
     color: 'sky',
   },
   {
+    company: 'Tasso',
+    years: 'Sep 2021 – Nov 2024',
+    role: 'Senior Full Stack Engineer',
+    blurb:
+      'Led Tasso’s first consumer-facing patient onboarding platform (TypeScript, React, and Postgres), which let healthcare providers customize their clinical workflows. Also launched a greenfield app for clinical studies and mentored three engineers.',
+    url: 'https://www.tassoinc.com/',
+    highlights: [{ text: 'Cut order fulfillment time 40% with one-click label, barcode, and manifest printing' }],
+    color: 'pink',
+  },
+  {
     company: 'Luum',
-    years: '2019 – 20XX',
+    years: 'Mar 2019 – Aug 2021',
     role: 'Senior Software Engineer',
     note: 'Acquired by HealthEquity',
     blurb:
-      'Worked across the stack on mobility-as-a-service products that help major employers understand, influence, and distribute commuter benefits to their employees.',
+      'Built the subsidy management and pre-tax commuter benefits platforms that distributed benefits to 500K+ employees a day at several Fortune 50 companies, nudging people toward greener commutes.',
     url: 'https://luumbenefits.com/',
+    highlights: [
+      { text: 'Guided the architecture of the React Native mobile rewrite' },
+      { text: 'Moved the team to Git and trained engineers on the new workflow' },
+    ],
     color: 'sage',
   },
   {
     company: '10,000ft',
-    years: '2017 – 2019',
-    role: 'Software Engineer',
+    years: 'Nov 2017 – Feb 2019',
+    role: 'Software Development Engineer II',
     note: 'Acquired by Smartsheet',
     blurb:
-      'Built features across high-level resource and project management software, including work that helped grow ARR 30% on the way to acquisition.',
+      'Built the project management interface (React, Redux, and Rails) that contributed to a 30% increase in ARR, and designed an attribute-based permission system to replace static roles.',
     url: 'https://www.smartsheet.com/platform/10000ft',
+    highlights: [{ text: 'Started “10K Day,” an innovation-day program that produced 10+ shipped features' }],
     color: 'butter',
   },
   {
     company: 'Conversica',
-    years: '2015 – 2017',
-    role: 'Software Engineer',
+    years: 'Apr 2015 – Nov 2017',
+    role: 'Software Development Engineer I',
     blurb:
-      'Shipped features across free-trial and paid machine-learning SaaS products: the OLAP system, the rules engine, and several APIs. Also earned a patent for ML gamification.',
+      'Built UIs for an AI/ML conversational SaaS platform for enterprise sales teams, ran the KPI reporting app leadership used in investor meetings, and earned a patent for human-to-AI cooperation in ML conversations.',
     url: 'https://www.conversica.com/',
     color: 'lavender',
   },
   {
     company: 'Vitech',
-    years: '2013 – 2015',
-    role: 'Software Engineer',
-    note: 'Acquired by Körber Supply Chain',
+    years: 'Jul 2013 – Mar 2015',
+    role: 'Software Developer',
+    note: 'Acquired by Infios',
     blurb:
-      'Ever bought spinach at the grocery store? Yoga pants online? Snowboards? Warehouse software I helped build may have gotten them to you.',
+      'Designed and launched custom warehouse management systems with 100+ concurrent users, and traveled on-site to deliver them to enterprise clients. Ever bought snowboards or yoga pants online? This software may have gotten them to you.',
     url: 'https://www.vitechgroup.com/',
     color: 'peach',
   },

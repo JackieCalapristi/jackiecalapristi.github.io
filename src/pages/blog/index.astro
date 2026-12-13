@@ -8,6 +8,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
 const elsewhere = [...externalPosts].sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
+const fmtMonth = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
 const fmt = (d: Date) =>
   d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 ---
@@ -42,9 +43,10 @@ const fmt = (d: Date) =>
 
   <section class="section" id="talks">
     <h2>Talks 🎤</h2>
+    <div class="talks">
     {
       talks.map((t) => (
-        <article class="card tint-sage talk">
+        <article class:list={['card', 'talk', t.youtubeId ? 'tint-sage' : undefined]}>
           {t.youtubeId && (
             <div class="video">
               <iframe
@@ -57,17 +59,19 @@ const fmt = (d: Date) =>
               />
             </div>
           )}
-          <span class="mono">{t.event} · {fmt(t.date)}</span>
-          <h3><a href={t.url} target="_blank" rel="noopener">{t.title}</a></h3>
+          <span class="mono">{t.event} · {t.dateLabel ?? fmtMonth(t.date)}</span>
+          <h3>{t.url ? <a href={t.url} target="_blank" rel="noopener">{t.title}</a> : t.title}</h3>
           <p>{t.description}</p>
         </article>
       ))
     }
+    </div>
   </section>
 </Base>
 
 <style>
   .first { margin-top: 3rem; }
+  .talks { display: grid; gap: 1rem; }
   .rss { margin-top: 1.25rem; }
   .external { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
   .external h3, .talk h3 { margin: 0.4rem 0; font-size: 1.3rem; }

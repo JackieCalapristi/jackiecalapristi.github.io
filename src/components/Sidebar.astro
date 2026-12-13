@@ -1,6 +1,7 @@
 ---
 import { nav, site, socials } from '../data/site';
 import ThemeToggle from './ThemeToggle.astro';
+import { resumeUrl } from '../lib/resume';
 
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
@@ -10,14 +11,14 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   <div class="top">
     <a href="/" class="brand" aria-label={`${site.name}, home`}>
       <span class="logo" aria-hidden="true">jc</span>
-      <span class="brand-name">Jackie Calapristi</span>
+      <span class="brand-name">jackie<span class="spark" aria-hidden="true">✦</span></span>
     </a>
     <ThemeToggle />
   </div>
 
   <p class="blurb">
-    Hi, I'm <a href="/about/">Jackie</a>, a software engineer in Seattle who likes cozy games, data,
-    and plants. 🌿
+    Hi, I'm <a href="/about/">Jackie Calapristi</a>, a software engineer in Seattle who likes AI,
+    data viz, and cozy games. 🎮
   </p>
 
   <nav aria-label="Main">
@@ -39,6 +40,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     {socials.map((s) => (
       <li><a href={s.href} rel="me noopener" target="_blank">{s.label}</a></li>
     ))}
+    {resumeUrl && <li><a href={resumeUrl}>Résumé</a></li>}
     <li><a href="/rss.xml">RSS</a></li>
   </ul>
 </aside>
@@ -88,6 +90,15 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   }
 
   .brand:hover .logo { transform: rotate(4deg) scale(1.06); }
+  .brand-name { font-size: 1.35rem; letter-spacing: -0.03em; }
+  .spark {
+    display: inline-block;
+    margin-left: 0.1em;
+    color: var(--accent);
+    font-size: 0.8em;
+    transition: transform 0.3s ease;
+  }
+  .brand:hover .spark { transform: rotate(90deg); }
 
   .blurb,
   .socials { display: none; }
