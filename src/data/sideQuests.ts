@@ -108,7 +108,7 @@ export const quests: Quest[] = [
     slug: 'tidy-up',
     name: 'Tidy Up',
     emoji: '🧺',
-    tagline: 'A cozy sorting game. The big lofty one.',
+    tagline: 'A cozy sorting game.',
     description:
       'A relaxing put-everything-where-it-belongs game, in the spirit of the sorting games I love. Very much a someday quest.',
     status: 'Someday',

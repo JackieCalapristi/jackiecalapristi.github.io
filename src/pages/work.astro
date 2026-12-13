@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import { jobs, openSource } from '../data/work';
+import { resumeUrl } from '../lib/resume';
 ---
 
 <Base title="Work" description="Professional work and open source">
   <p class="eyebrow">Professional work</p>
   <h1>Work</h1>
   <p class="lede">More than a decade of shipping software, mostly at startups, three of which were later acquired.</p>
+  {resumeUrl && <p><a class="btn primary" href={resumeUrl}>Download my résumé (PDF)</a></p>}
 
   <ol class="jobs">
     {
@@ -22,6 +24,13 @@ import { jobs, openSource } from '../data/work';
             <span class="mono">{job.years}</span>
           </div>
           <p>{job.blurb}</p>
+          {job.highlights && (
+            <ul class="highlights">
+              {job.highlights.map((h) => (
+                <li>{h.url ? <a href={h.url} target="_blank" rel="noopener">{h.text} ↗</a> : h.text}</li>
+              ))}
+            </ul>
+          )}
           {job.note && <span class="pill">{job.note}</span>}
         </li>
       ))
@@ -62,6 +71,7 @@ import { jobs, openSource } from '../data/work';
   h2 a { color: var(--ink); text-decoration: none; }
   h2 a:hover { text-decoration: underline; }
   .role { margin: 0.1rem 0 0.8rem; color: var(--ink-soft); font-weight: 500; }
+  .highlights { margin: -0.4rem 0 1rem; padding-left: 1.1rem; font-size: 0.95rem; }
   .oss { padding-left: 1.1rem; }
   .oss a { font-weight: 600; }
   .oss p { margin: 0.2rem 0 0; color: var(--ink-soft); }

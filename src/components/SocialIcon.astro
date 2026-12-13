@@ -1,0 +1,19 @@
+---
+import type { Social } from '../data/site';
+
+interface Props {
+  social: Pick<Social, 'iconPath' | 'emoji'>;
+  size?: number;
+}
+const { social, size = 22 } = Astro.props;
+---
+
+{
+  social.iconPath ? (
+    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path d={social.iconPath} />
+    </svg>
+  ) : (
+    <span aria-hidden="true" style={`font-size:${size}px;line-height:1`}>{social.emoji}</span>
+  )
+}

@@ -6,6 +6,7 @@ export type Job = {
   blurb: string;
   url?: string;
   note?: string;
+  highlights?: { text: string; url?: string }[];
   color: 'sage' | 'butter' | 'lavender' | 'peach' | 'sky' | 'pink';
 };
 
@@ -17,6 +18,16 @@ export const jobs: Job[] = [
     blurb:
       'Building scheduling tools that millions of people use to find time with each other. (Placeholder: add your team and favorite things you have shipped.)',
     url: 'https://calendly.com',
+    highlights: [
+      {
+        text: 'Wrote “What Agentic Engineering Looks Like in Practice” for the Calendly blog',
+        url: 'https://calendly.com/blog/what-agentic-engineering-looks-like-in-practice',
+      },
+      {
+        text: 'Wrote “The Rise of Product-First Engineering in the AI Era” for the Calendly blog',
+        url: 'https://calendly.com/blog/the-rise-of-product-first-engineering-in-the-ai-era',
+      },
+    ],
     color: 'sky',
   },
   {

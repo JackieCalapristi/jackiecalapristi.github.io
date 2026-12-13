@@ -4,6 +4,6 @@ import sitemap from '@astrojs/sitemap';
 
 // https://docs.astro.build/en/reference/configuration-reference/
 export default defineConfig({
-  site: 'https://jackiecalapristi.github.io',
+  site: 'https://jackiecalapristi.com',
   integrations: [sitemap()],
 });

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jackiecalapristi.github.io/sitemap-index.xml
+Sitemap: https://jackiecalapristi.com/sitemap-index.xml

@@ -3,20 +3,28 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Sparkle from '../components/Sparkle.astro';
 import QuestCard from '../components/QuestCard.astro';
-import PostList from '../components/PostList.astro';
 import { quests } from '../data/sideQuests';
+import { jobs } from '../data/work';
+import { externalPosts, talks } from '../data/appearances';
+import { resumeUrl } from '../lib/resume';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-  .slice(0, 4);
+const posts = await getCollection('blog', ({ data }) => !data.draft);
 const featured = quests.filter((q) => q.featured);
 
-const timeline = [
-  { years: '2013–2015', text: 'Wrote warehouse software that helped get spinach and snowboards to your door.' },
-  { years: '2015–2017', text: 'Built ML SaaS features and picked up a patent along the way.' },
-  { years: '2017–20XX', text: 'Shipped product at 10,000ft and Luum, which were both later acquired.' }, // TODO(jackie): fill in the end year
-  { years: 'Now', text: 'Senior software engineer at Calendly, in Seattle.' },
-];
+const latest = [
+  ...posts.map((p) => ({
+    title: p.data.title,
+    href: `/blog/${p.id}/`,
+    date: p.data.pubDate,
+    where: undefined as string | undefined,
+  })),
+  ...externalPosts.map((p) => ({ title: p.title, href: p.url, date: p.pubDate, where: p.publication })),
+  ...talks.map((t) => ({ title: t.title, href: t.url, date: t.date, where: `Talk · ${t.event}` })),
+]
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+  .slice(0, 5);
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' });
 ---
 
 <Base>
@@ -36,18 +44,33 @@ const timeline = [
   </section>
 
   <section class="section">
-    <h2 class="visually-hidden">A brief timeline</h2>
-    <p class="eyebrow">A brief timeline</p>
-    <dl class="timeline">
+    <div class="section-head">
+      <h2>Career so far</h2>
+      {resumeUrl ? <a href={resumeUrl}>Résumé (PDF) →</a> : <a href="/work/">All work →</a>}
+    </div>
+    <ol class="timeline">
       {
-        timeline.map((t) => (
-          <div>
-            <dt class="mono">{t.years}</dt>
-            <dd>{t.text}</dd>
-          </div>
+        jobs.map((job) => (
+          <li>
+            <span class="mono years">{job.years}</span>
+            <div>
+              <h3>
+                {job.role} <span class="at">at</span> {job.company}
+                {job.note && <span class="pill">{job.note}</span>}
+              </h3>
+              <p>{job.blurb}</p>
+              {job.highlights && (
+                <ul class="highlights">
+                  {job.highlights.map((h) => (
+                    <li>{h.url ? <a href={h.url} target="_blank" rel="noopener">{h.text} ↗</a> : h.text}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
         ))
       }
-    </dl>
+    </ol>
   </section>
 
   <section class="section">
@@ -62,10 +85,27 @@ const timeline = [
 
   <section class="section">
     <div class="section-head">
-      <h2>Latest writing</h2>
-      <a href="/blog/">All posts →</a>
+      <h2>Latest writing & talks</h2>
+      <a href="/blog/">See all →</a>
     </div>
-    <PostList posts={posts} />
+    <ul class="latest">
+      {
+        latest.map((item) => {
+          const external = item.href.startsWith('http');
+          return (
+            <li>
+              <a href={item.href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+                <span class="title">
+                  {item.title}
+                  {item.where && <span class="where">{item.where} ↗</span>}
+                </span>
+                <time class="mono" datetime={item.date.toISOString()}>{fmt(item.date)}</time>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
   </section>
 
   <section class="section">
@@ -86,10 +126,55 @@ const timeline = [
   :global(.s1) { position: absolute; right: 8%; top: 0; }
   :global(.s2) { position: absolute; right: 22%; top: 34%; color: var(--ink) !important; }
 
-  .timeline { margin: 0; display: grid; gap: 0.6rem; }
-  .timeline div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; }
-  .timeline dt { padding-top: 0.15rem; }
-  .timeline dd { margin: 0; }
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 2px dashed var(--line);
+  }
+  .timeline > li {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+    padding: 0 0 2rem 1.5rem;
+  }
+  .timeline > li::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 0.35rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+  .timeline > li:first-child::before { background: var(--accent); }
+  .timeline h3 { font-size: 1.2rem; margin: 0 0 0.35rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+  .timeline .at { color: var(--ink-soft); font-weight: 500; }
+  .timeline p { margin: 0; color: var(--ink-soft); }
+  .highlights { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.95rem; }
+  @media (min-width: 640px) {
+    .timeline > li { grid-template-columns: 8rem 1fr; gap: 1rem; }
+  }
+
+  .latest { list-style: none; margin: 0; padding: 0; }
+  .latest a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1rem 0.25rem;
+    border-bottom: 1px dashed var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    transition: padding 0.15s ease;
+  }
+  .latest a:hover { padding-left: 0.75rem; }
+  .latest a:hover .title { color: var(--accent); }
+  .latest .title { font-weight: 600; font-size: 1.1rem; display: flex; flex-direction: column; }
+  .latest .where { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; color: var(--ink-soft); }
+  .latest time { white-space: nowrap; }
 
   .bento {
     display: grid;
