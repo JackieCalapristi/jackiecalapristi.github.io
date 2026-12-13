@@ -19,7 +19,10 @@ const label = quest.status === 'Built' ? (quest.year ?? 'Built') : quest.status;
   rel={external ? 'noopener' : undefined}
 >
   <div class="row">
-    <span class="pill">{label}</span>
+    <span class="pills">
+      <span class="pill">{label}</span>
+      {quest.noAI && <span class="pill human">✋ Built without AI</span>}
+    </span>
     <span class="emoji" aria-hidden="true">{quest.emoji}</span>
   </div>
   <h3>{quest.name}</h3>
@@ -43,6 +46,7 @@ const label = quest.status === 'Built' ? (quest.year ?? 'Built') : quest.status;
     justify-content: space-between;
     align-items: flex-start;
   }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .emoji {
     font-size: 3.2rem;
     line-height: 1;

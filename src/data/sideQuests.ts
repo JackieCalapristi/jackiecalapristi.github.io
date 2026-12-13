@@ -11,6 +11,8 @@ export type Quest = {
   repo?: string; // planned repo name, each quest lives in its own repo
   url?: string;
   year?: string;
+  /** Written by hand, without AI coding tools */
+  noAI?: boolean;
   color: 'sage' | 'butter' | 'lavender' | 'peach' | 'sky' | 'pink';
   featured?: boolean;
 };
@@ -25,6 +27,7 @@ export const quests: Quest[] = [
       'A simple Tetris game using only React and React Hooks. The jury is still out on whether that was a good idea, but I learned a lot and had a lot of fun making it.',
     status: 'Built',
     year: '2020',
+    noAI: true,
     tags: ['Game', 'React'],
     url: 'https://github.com/JackieCalapristi/simple-tetris',
     color: 'lavender',
@@ -39,6 +42,7 @@ export const quests: Quest[] = [
       'A boilerplate blog powered by Gatsby, Netlify, React Hooks, the Context API, GraphQL, and styled-components. Fork it and make it yours.',
     status: 'Built',
     year: '2020',
+    noAI: true,
     tags: ['Gatsby', 'GraphQL'],
     url: 'https://github.com/JackieCalapristi/gatsby-boilerplate-blog',
     color: 'butter',
@@ -53,6 +57,7 @@ export const quests: Quest[] = [
       'A movie browsing app built with React Hooks and styled-components, powered by The Movie Database (TMDB) API and deployed on Netlify.',
     status: 'Built',
     year: '2020',
+    noAI: true,
     tags: ['React', 'API'],
     url: 'https://github.com/JackieCalapristi/tmdb-movies-app',
     color: 'sky',

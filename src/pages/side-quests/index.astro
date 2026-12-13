@@ -9,6 +9,10 @@ import { showSideQuests } from '../../data/site';
   <p class="eyebrow">Experiments & personal projects</p>
   <h1>Side Quests 🗺️</h1>
   <p class="lede">Games, tools, and experiments I've built for fun.</p>
+  <p class="note">
+    ✋ The projects marked <strong>Built without AI</strong> are from 2020, before AI coding tools.
+    Every line was written by hand.
+  </p>
 
   <div class="grid section">
     {builtQuests.map((q) => <QuestCard quest={q} big />)}
@@ -24,6 +28,7 @@ import { showSideQuests } from '../../data/site';
     gap: 1rem;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
+  .note { margin-top: 1rem; color: var(--ink-soft); }
   .more { margin-top: 2.5rem; color: var(--ink-soft); }
   .more a { font-weight: 600; }
 </style>

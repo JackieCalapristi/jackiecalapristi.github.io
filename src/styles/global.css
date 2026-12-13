@@ -212,6 +212,12 @@ img { max-width: 100%; height: auto; }
   border: 1px solid color-mix(in srgb, var(--ink) 15%, transparent);
 }
 
+.pill.human {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: transparent;
+}
+
 /* ---------- Cards ---------- */
 .card {
   position: relative;
