@@ -14,7 +14,7 @@ export const site = {
 };
 
 // Flip to true once the first side quest ships: shows the nav tab, home section, and indexes the page.
-export const showSideQuests = false;
+export const showSideQuests = true;
 
 const allNav = [
   { href: '/', label: 'Home', icon: '🏡' },

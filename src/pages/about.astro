@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Sparkle from '../components/Sparkle.astro';
 import { site } from '../data/site';
-import { quests } from '../data/sideQuests';
+import { plannedQuests } from '../data/sideQuests';
 import { getResumeUrl } from '../lib/resume';
 const resumeUrl = getResumeUrl();
 ---
@@ -18,11 +18,11 @@ const resumeUrl = getResumeUrl();
       AI-powered scheduling at Calendly.
     </p>
 
-    <h2>Side quests I want to build</h2>
+    <h2 id="planned">Side quests I want to build</h2>
     <p>Personal projects on my list:</p>
     <ul class="quests">
       {
-        quests.map((q) => (
+        plannedQuests.map((q) => (
           <li>
             <span class="emoji" aria-hidden="true">{q.emoji}</span>
             <span>

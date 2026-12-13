@@ -11,7 +11,7 @@ import { getResumeUrl } from '../lib/resume';
 const resumeUrl = getResumeUrl();
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
-const featured = quests.filter((q) => q.featured);
+const featured = quests.filter((q) => q.featured && q.status === 'Built');
 
 const latest = [
   ...posts.map((p) => ({

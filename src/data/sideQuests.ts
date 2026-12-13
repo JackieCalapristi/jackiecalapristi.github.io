@@ -1,4 +1,4 @@
-export type QuestStatus = 'In progress' | 'Next up' | 'Planned' | 'Someday';
+export type QuestStatus = 'Built' | 'In progress' | 'Next up' | 'Planned' | 'Someday';
 
 export type Quest = {
   slug: string;
@@ -10,11 +10,54 @@ export type Quest = {
   tags: string[];
   repo?: string; // planned repo name, each quest lives in its own repo
   url?: string;
+  year?: string;
   color: 'sage' | 'butter' | 'lavender' | 'peach' | 'sky' | 'pink';
   featured?: boolean;
 };
 
 export const quests: Quest[] = [
+  {
+    slug: 'simple-tetris',
+    name: 'Tetris',
+    emoji: '🧱',
+    tagline: 'Tetris built with nothing but React and hooks.',
+    description:
+      'A simple Tetris game using only React and React Hooks. The jury is still out on whether that was a good idea, but I learned a lot and had a lot of fun making it.',
+    status: 'Built',
+    year: '2020',
+    tags: ['Game', 'React'],
+    url: 'https://github.com/JackieCalapristi/simple-tetris',
+    color: 'lavender',
+    featured: true,
+  },
+  {
+    slug: 'gatsby-boilerplate-blog',
+    name: 'Boilerplate Blog',
+    emoji: '📝',
+    tagline: 'A Gatsby starter for the blog of your dreams.',
+    description:
+      'A boilerplate blog powered by Gatsby, Netlify, React Hooks, the Context API, GraphQL, and styled-components. Fork it and make it yours.',
+    status: 'Built',
+    year: '2020',
+    tags: ['Gatsby', 'GraphQL'],
+    url: 'https://github.com/JackieCalapristi/gatsby-boilerplate-blog',
+    color: 'butter',
+    featured: true,
+  },
+  {
+    slug: 'tmdb-movies-app',
+    name: 'Movie App',
+    emoji: '🍿',
+    tagline: 'Browse movies with The Movie Database API.',
+    description:
+      'A movie browsing app built with React Hooks and styled-components, powered by The Movie Database (TMDB) API and deployed on Netlify.',
+    status: 'Built',
+    year: '2020',
+    tags: ['React', 'API'],
+    url: 'https://github.com/JackieCalapristi/tmdb-movies-app',
+    color: 'sky',
+    featured: true,
+  },
   {
     slug: 'talk-plant-to-me',
     name: 'Talk Plant To Me',
@@ -26,7 +69,6 @@ export const quests: Quest[] = [
     tags: ['API', 'UI'],
     repo: 'talk-plant-to-me',
     color: 'sage',
-    featured: true,
   },
   {
     slug: 'should-i-take-vitamin-d',
@@ -39,7 +81,6 @@ export const quests: Quest[] = [
     tags: ['Data viz', 'Seattle'],
     repo: 'should-i-take-vitamin-d',
     color: 'butter',
-    featured: true,
   },
   {
     slug: 'swiftie-data',
@@ -52,7 +93,6 @@ export const quests: Quest[] = [
     tags: ['Data viz'],
     repo: 'lyric-lab',
     color: 'lavender',
-    featured: true,
   },
   {
     slug: 'era-watch',
@@ -77,7 +117,6 @@ export const quests: Quest[] = [
     tags: ['Games', 'Checklist'],
     repo: 'perfection-tracker',
     color: 'peach',
-    featured: true,
   },
   {
     slug: 'fire-calculators',
@@ -90,7 +129,6 @@ export const quests: Quest[] = [
     tags: ['Calculators'],
     repo: 'fire-calculators',
     color: 'sky',
-    featured: true,
   },
   {
     slug: 'interview-valley',
@@ -117,3 +155,6 @@ export const quests: Quest[] = [
     color: 'lavender',
   },
 ];
+
+export const builtQuests = quests.filter((q) => q.status === 'Built');
+export const plannedQuests = quests.filter((q) => q.status !== 'Built');
