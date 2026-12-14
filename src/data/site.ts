@@ -10,7 +10,7 @@ export const site = {
   location: 'Seattle, WA',
   // GoatCounter site code (the "CODE" in CODE.goatcounter.com). Leave empty to turn analytics off.
   // Privacy-friendly: no cookies, so no consent banner needed. Only loads on the live site.
-  goatcounterCode: '',
+  goatcounterCode: 'jackiecalapristi',
   // Email is stored reversed + base64-encoded and only decoded in the browser when someone
   // clicks "Open in my email app", so it never appears as plain text in the page or the repo.
   emailEncoded: 'bW9jLmxpYW1nQDExY2wuZWlrY2Fq',
