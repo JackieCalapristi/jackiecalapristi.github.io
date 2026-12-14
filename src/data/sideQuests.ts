@@ -107,14 +107,15 @@ export const quests: Quest[] = [
   },
   {
     slug: 'should-i-take-vitamin-d',
-    name: 'Should I Take Vitamin D?',
+    name: 'Should I take Vitamin D today?',
     emoji: '☀️',
-    tagline: 'Seattle daylight, charted.',
+    tagline: 'A daily vitamin D check for Seattle.',
     description:
-      'Daylight hours and sun angle for Seattle, every day, across the years. It shows when the sun is high enough for your skin to make vitamin D, and when it isn’t (spoiler: most of the winter).',
-    status: 'Next up',
+      'Weighs the last 90 days of Seattle UV, the week’s forecast and a typical year against your skin, time outside and diet, then gives a plain answer. Spoiler: most winters, yes. Built with Astro on Open-Meteo weather data.',
+    status: 'In progress',
+    year: '2026',
     tags: ['Data viz', 'Seattle'],
-    repo: 'should-i-take-vitamin-d',
+    repo: 'Sunless-In-Seattle',
     color: 'butter',
   },
   {
