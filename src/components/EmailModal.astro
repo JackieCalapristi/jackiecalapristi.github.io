@@ -84,23 +84,14 @@ const templates = [
       const t = templates.find((x) => x.id === id) ?? templates[0];
       subject.value = t.subject;
       body.value = t.body;
+      // Always show the top of the message.
+      body.setSelectionRange(0, 0);
+      body.scrollTop = 0;
     };
     fill(templates[0].id);
 
-    // Select the first [placeholder] so the visitor can type right over it.
-    const selectPlaceholder = () => {
-      const start = body.value.indexOf('[');
-      const end = body.value.indexOf(']', start);
-      if (start === -1 || end === -1) return;
-      body.focus();
-      body.setSelectionRange(start, end + 1);
-    };
-
     modal.querySelectorAll('input[name="template"]').forEach((radio) =>
-      radio.addEventListener('change', () => {
-        fill(radio.value);
-        selectPlaceholder();
-      }),
+      radio.addEventListener('change', () => fill(radio.value)),
     );
 
     document.querySelectorAll('[data-open-email]').forEach((el) =>
@@ -109,6 +100,7 @@ const templates = [
         status.textContent = '';
         document.getElementById('email-address').textContent = address();
         modal.showModal();
+        body.scrollTop = 0;
       }),
     );
 
