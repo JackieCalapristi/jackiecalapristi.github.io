@@ -87,6 +87,12 @@ const byHand = builtQuests.filter((q) => q.noAI);
     gap: 1rem;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
+  /* Hand-built: the first quest (Tetris) spans the full width, the rest pair up beneath it */
+  .by-hand .grid { grid-template-columns: 1fr; }
+  @media (min-width: 640px) {
+    .by-hand .grid { grid-template-columns: 1fr 1fr; }
+    .by-hand .grid > :global(:first-child) { grid-column: span 2; }
+  }
   .section:first-of-type { margin-top: 3rem; }
   .more { margin-top: 2.5rem; color: var(--ink-soft); }
   .more a { font-weight: 600; }
