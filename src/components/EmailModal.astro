@@ -3,12 +3,6 @@ import { site } from '../data/site';
 
 const templates = [
   {
-    id: 'coffee',
-    label: '☕ Coffee chat',
-    subject: 'Coffee chat?',
-    body: "Hi Jackie,\n\nI came across your website and would love to grab a (virtual) coffee sometime to chat about engineering, AI, or whatever's on your mind.\n\nWould you be up for it?\n\nThanks,\n",
-  },
-  {
     id: 'role',
     label: '💼 A role',
     subject: 'An opportunity you might like',
@@ -26,6 +20,12 @@ const templates = [
     subject: 'Hello from your website!',
     body: "Hi Jackie,\n\nI just wanted to say hi! \n\nCheers,\n",
   },
+  {
+    id: 'coffee',
+    label: '☕ Coffee chat',
+    subject: 'Coffee chat?',
+    body: "Hi Jackie,\n\nI came across your website and would love to grab a coffee sometime to chat about engineering, AI, or whatever's on your mind.\n\nWould you be up for it?\n\nThanks,\n",
+  },
 ];
 ---
 
@@ -36,7 +36,7 @@ const templates = [
 
   <p class="eyebrow">Email</p>
   <h2 id="email-modal-title">Say hello 💌</h2>
-  <p class="hint">Pick a starting point, tweak the message, and send it from your own email app.</p>
+  <p class="hint">Pick a starting point, tweak the message, then copy it into an email to me.</p>
 
   <fieldset class="chips">
     <legend class="visually-hidden">What's this about?</legend>
@@ -59,9 +59,14 @@ const templates = [
     <textarea id="email-body" rows="9"></textarea>
   </label>
 
+  <div class="send-to">
+    <span class="send-label">Send it to</span>
+    <code id="email-address" class="address">loading…</code>
+    <button type="button" class="btn small" id="email-copy-address">Copy address</button>
+  </div>
+
   <div class="actions">
-    <button type="button" class="btn primary" id="email-send">Open in my email app ✉️</button>
-    <button type="button" class="btn" id="email-copy">Copy message</button>
+    <button type="button" class="btn primary" id="email-copy">Copy message</button>
   </div>
   <p class="status mono" id="email-status" role="status" aria-live="polite"></p>
 </dialog>
@@ -89,6 +94,7 @@ const templates = [
       el.addEventListener('click', (e) => {
         e.preventDefault();
         status.textContent = '';
+        document.getElementById('email-address').textContent = address();
         modal.showModal();
       }),
     );
@@ -98,21 +104,22 @@ const templates = [
       if (e.target === modal) modal.close();
     });
 
-    document.getElementById('email-send').addEventListener('click', () => {
-      const url = `mailto:${address()}?subject=${encodeURIComponent(subject.value)}&body=${encodeURIComponent(body.value)}`;
-      window.location.href = url;
-      status.textContent = 'Opening your email app… If nothing happens, use "Copy message" instead.';
-    });
-
-    document.getElementById('email-copy').addEventListener('click', async () => {
-      const text = `To: ${address()}\nSubject: ${subject.value}\n\n${body.value}`;
+    const copy = async (text, ok) => {
       try {
         await navigator.clipboard.writeText(text);
-        status.textContent = 'Copied, with my address included. Paste it into any email. ✨';
+        status.textContent = ok;
       } catch {
-        status.textContent = "Couldn't copy automatically. Select the message and copy it by hand.";
+        status.textContent = "Couldn't copy automatically. Select the text and copy it by hand.";
       }
-    });
+    };
+
+    document.getElementById('email-copy-address').addEventListener('click', () =>
+      copy(address(), 'Address copied. ✨'),
+    );
+
+    document.getElementById('email-copy').addEventListener('click', () =>
+      copy(`Subject: ${subject.value}\n\n${body.value}`, 'Message copied. Paste it into a new email. ✨'),
+    );
   })();
 </script>
 
@@ -184,6 +191,19 @@ const templates = [
     padding: 0.7rem 0.9rem;
     resize: vertical;
   }
+  .send-to {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    padding: 0.8rem 1rem;
+    margin: 0.2rem 0 1rem;
+    border-radius: var(--radius-md);
+    background: var(--pink);
+  }
+  .send-label { font-weight: 600; font-size: 0.9rem; }
+  .address { font-family: var(--font-mono); font-size: 0.95rem; word-break: break-all; flex: 1; }
+  .btn.small { padding: 0.4rem 0.9rem; font-size: 0.88rem; cursor: pointer; font-family: inherit; }
   .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
   .actions .btn { cursor: pointer; font: inherit; font-weight: 650; }
   .status { min-height: 1.2em; margin: 0.9rem 0 0; }
