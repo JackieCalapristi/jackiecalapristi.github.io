@@ -8,6 +8,7 @@ interface Props {
 const { quest, big = false } = Astro.props;
 const href = quest.url ?? `/side-quests/#${quest.slug}`;
 const external = href.startsWith('http');
+const sourceLabel = href.includes('github.com') ? 'GitHub ↗' : 'Live site ↗';
 const label = quest.status === 'Built' ? (quest.year ?? 'Built') : quest.status;
 ---
 
@@ -30,7 +31,7 @@ const label = quest.status === 'Built' ? (quest.year ?? 'Built') : quest.status;
   {big && <p class="desc">{quest.description}</p>}
   <ul class="tags">
     {quest.tags.map((t) => <li class="mono">#{t.toLowerCase().replace(/\s+/g, '-')}</li>)}
-    {external && <li class="mono source">GitHub ↗</li>}
+    {external && <li class="mono source">{sourceLabel}</li>}
   </ul>
 </a>
 

@@ -11,7 +11,8 @@ import { getResumeUrl } from '../lib/resume';
 const resumeUrl = getResumeUrl();
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
-const featured = quests.filter((q) => q.featured && q.status === 'Built');
+// One big card plus a row of two: the newest three featured quests.
+const featured = quests.filter((q) => q.featured && q.status === 'Built').slice(0, 3);
 
 const latest = [
   ...posts.map((p) => ({
