@@ -19,6 +19,20 @@ export type Quest = {
 
 export const quests: Quest[] = [
   {
+    slug: 'talk-plant-to-me',
+    name: 'Talk Plant To Me',
+    emoji: '🪴',
+    tagline: 'A cozy field guide for plant parents.',
+    description:
+      'Search hundreds of thousands of plants and open a care sheet for each: light, water, humidity, temperature, and when it blooms. I first built it in 2020 for my mom, an avid gardener, and rebuilt it in 2026 with Astro and the Trefle API.',
+    status: 'Built',
+    year: '2026',
+    tags: ['Astro', 'API'],
+    url: 'https://talk-plant-to-me.netlify.app',
+    color: 'sage',
+    featured: true,
+  },
+  {
     slug: 'simple-tetris',
     name: 'Tetris',
     emoji: '🧱',
@@ -62,18 +76,6 @@ export const quests: Quest[] = [
     url: 'https://github.com/JackieCalapristi/tmdb-movies-app',
     color: 'sky',
     featured: true,
-  },
-  {
-    slug: 'talk-plant-to-me',
-    name: 'Talk Plant To Me',
-    emoji: '🪴',
-    tagline: 'A cozy field guide for plant parents.',
-    description:
-      'A rebuild of my 2020 plant app. Search a plant, learn how to keep it alive, and keep a little shelf of the ones you own. Originally a wrapper around the Trefle API, now with a fallback data source so it never dies again.',
-    status: 'Next up',
-    tags: ['API', 'UI'],
-    repo: 'talk-plant-to-me',
-    color: 'sage',
   },
   {
     slug: 'should-i-take-vitamin-d',
