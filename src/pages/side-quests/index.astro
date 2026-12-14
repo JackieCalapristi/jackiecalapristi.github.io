@@ -3,32 +3,97 @@ import Base from '../../layouts/Base.astro';
 import QuestCard from '../../components/QuestCard.astro';
 import { builtQuests } from '../../data/sideQuests';
 import { showSideQuests } from '../../data/site';
+
+const withAI = builtQuests.filter((q) => !q.noAI);
+const byHand = builtQuests.filter((q) => q.noAI);
 ---
 
 <Base title="Side Quests" description="Games, tools, and experiments I've built for fun" noindex={!showSideQuests}>
   <p class="eyebrow">Experiments & personal projects</p>
   <h1>Side Quests 🗺️</h1>
   <p class="lede">Games, tools, and experiments I've built for fun.</p>
-  <p class="note">
-    ✋ The projects marked <strong>Built without AI</strong> are from 2020, before AI coding tools.
-    Every line was written by hand.
-  </p>
 
-  <div class="grid section">
-    {builtQuests.map((q) => <QuestCard quest={q} big />)}
-  </div>
+  {
+    withAI.length > 0 && (
+      <section class="group section" aria-labelledby="with-ai">
+        <header class="group-head">
+          <span class="badge" aria-hidden="true">✨</span>
+          <div>
+            <h2 id="with-ai">Built with AI</h2>
+            <p>Newer projects, made with AI coding tools.</p>
+          </div>
+          <span class="count mono">{withAI.length} {withAI.length === 1 ? 'quest' : 'quests'}</span>
+        </header>
+        <div class="grid">
+          {withAI.map((q) => <QuestCard quest={q} big />)}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    byHand.length > 0 && (
+      <section class="group section by-hand" aria-labelledby="by-hand">
+        <header class="group-head">
+          <span class="badge" aria-hidden="true">✋</span>
+          <div>
+            <h2 id="by-hand">Built by hand</h2>
+            <p>From 2020, before AI coding tools. Every line was written by hand.</p>
+          </div>
+          <span class="count mono">{byHand.length} {byHand.length === 1 ? 'quest' : 'quests'}</span>
+        </header>
+        <div class="grid">
+          {byHand.map((q) => <QuestCard quest={q} big />)}
+        </div>
+      </section>
+    )
+  }
 
   <p class="more">More quests are on the way. <a href="/about/#planned">See what I'm planning →</a></p>
 </Base>
 
 <style>
+  .group-head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .group-head h2 { margin: 0; }
+  .group-head p { margin: 0.2rem 0 0; color: var(--ink-soft); }
+  .badge {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    font-size: 1.5rem;
+    background: var(--lavender);
+  }
+  .by-hand .badge { background: var(--butter); }
+  .count { margin-left: auto; white-space: nowrap; }
+
+  /* The hand-built quests sit in their own dashed "archive" panel */
+  .by-hand {
+    padding: 1.75rem;
+    border-radius: var(--radius-lg);
+    border: 2px dashed var(--line);
+    background: color-mix(in srgb, var(--bg-elevated) 60%, transparent);
+  }
+
   .grid {
-    margin-top: 3rem;
     display: grid;
     gap: 1rem;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   }
-  .note { margin-top: 1rem; color: var(--ink-soft); }
+  .section:first-of-type { margin-top: 3rem; }
   .more { margin-top: 2.5rem; color: var(--ink-soft); }
   .more a { font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .by-hand { padding: 1.1rem; }
+    .group-head { flex-wrap: wrap; }
+    .count { margin-left: 0; }
+  }
 </style>
