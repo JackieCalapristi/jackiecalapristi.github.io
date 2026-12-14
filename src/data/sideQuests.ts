@@ -19,6 +19,20 @@ export type Quest = {
 
 export const quests: Quest[] = [
   {
+    slug: 'talk-bird-to-me',
+    name: 'Talk Bird To Me',
+    emoji: '🐦',
+    tagline: 'A hand-drawn field guide to birds.',
+    description:
+      'Look up any bird, flip through its photos, and play its songs and calls, then see what birders spotted near you this week. A black-ink sibling of Talk Plant To Me, built with Astro on the iNaturalist, xeno-canto and eBird APIs.',
+    status: 'Built',
+    year: '2026',
+    tags: ['Astro', 'API'],
+    url: 'https://talk-bird-to-me.netlify.app',
+    color: 'sky',
+    featured: true,
+  },
+  {
     slug: 'lyric-lab',
     name: 'Lyric Lab',
     emoji: '🎤',
