@@ -24,7 +24,7 @@ export const quests: Quest[] = [
     emoji: '🎤',
     tagline: 'Taylor Swift’s lyrics, by the numbers.',
     description:
-      'Ten data experiments across all twelve albums: every swear word by era, what her songs are really about, the places, times and weather she sings, and more. Built with Astro from open song data, with counts only, never lyrics.',
+      'Ten data experiments across all twelve albums: every swear word by era, what her songs are really about, the places, times and weather she sings, and more. Built with Astro from open song data.',
     status: 'Built',
     year: '2026',
     tags: ['Data viz', 'Astro'],
@@ -52,7 +52,7 @@ export const quests: Quest[] = [
     emoji: '🐦',
     tagline: 'A hand-drawn field guide to birds.',
     description:
-      'Look up any bird, flip through its photos, and play its songs and calls, then see what birders spotted near you this week. A black-ink sibling of Talk Plant To Me, built with Astro on the iNaturalist, xeno-canto and eBird APIs.',
+      'Look up any bird, flip through its photos, and play its songs and calls, then see what birders spotted near you this week. A sibling of Talk Plant To Me, built with Astro on the iNaturalist, xeno-canto and eBird APIs.',
     status: 'Built',
     year: '2026',
     tags: ['Astro', 'API'],
