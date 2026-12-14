@@ -1,0 +1,259 @@
+---
+import { site } from '../data/site';
+
+const templates = [
+  {
+    id: 'hi',
+    label: '👋 Just saying hi',
+    subject: 'Hello from your website!',
+    body: "Hi Jackie,\n\nI came across your website and wanted to say hi!\n\nCheers,\n[Your name]",
+  },
+  {
+    id: 'role',
+    label: '💼 A role',
+    subject: 'An opportunity you might like',
+    body: "Hi Jackie,\n\nI came across your website and wanted to reach out about a role on my team. Here's a bit about it:\n\n[Role, team, and location]\n\nWould you be open to a quick chat?\n\nThanks,\n[Your name]",
+  },
+  {
+    id: 'talk',
+    label: '🎤 Speaking',
+    subject: 'Speaking invitation',
+    body: "Hi Jackie,\n\nI'm organizing an event and would love to have you speak. Here are the details:\n\n[Event name, date, and topic]\n\nLet me know if you're interested!\n\nThanks,\n[Your name]",
+  },
+  {
+    id: 'coffee',
+    label: '☕ Coffee chat',
+    subject: 'Coffee chat?',
+    body: "Hi Jackie,\n\nI came across your website and would love to grab a coffee sometime to chat about engineering, AI, or whatever's on your mind.\n\nWould you be up for it?\n\nThanks,\n[Your name]",
+  },
+];
+---
+
+<dialog id="email-modal" class="modal" aria-labelledby="email-modal-title">
+  <form method="dialog" class="close-row">
+    <button class="close" aria-label="Close">✕</button>
+  </form>
+
+  <p class="eyebrow">Email</p>
+  <h2 id="email-modal-title">Say hello 💌</h2>
+  <p class="hint">Pick a starting point, tweak it, then paste it into an email to me.</p>
+
+  <fieldset class="chips">
+    <legend class="visually-hidden">What's this about?</legend>
+    {
+      templates.map((t, i) => (
+        <label class="chip">
+          <input type="radio" name="template" value={t.id} checked={i === 0} />
+          <span>{t.label}</span>
+        </label>
+      ))
+    }
+  </fieldset>
+
+  <div class="field">
+    <span>To</span>
+    <div class="to">
+      <code id="email-address" class="address">jackie@…</code>
+      <button type="button" class="copy-btn" id="email-copy-address" data-label="Copy">Copy</button>
+    </div>
+  </div>
+  <label class="field">
+    <span>Subject</span>
+    <input id="email-subject" type="text" />
+  </label>
+  <label class="field">
+    <span>Message</span>
+    <textarea id="email-body" rows="6"></textarea>
+  </label>
+
+  <button type="button" class="btn primary copy-message" id="email-copy" data-label="Copy message">
+    Copy message
+  </button>
+  <p class="visually-hidden" id="email-status" role="status" aria-live="polite"></p>
+</dialog>
+
+<script is:inline define:vars={{ templates, encoded: site.emailEncoded }}>
+  (() => {
+    const modal = document.getElementById('email-modal');
+    const subject = document.getElementById('email-subject');
+    const body = document.getElementById('email-body');
+    const status = document.getElementById('email-status');
+    const address = () => atob(encoded).split('').reverse().join('');
+
+    const fill = (id) => {
+      const t = templates.find((x) => x.id === id) ?? templates[0];
+      subject.value = t.subject;
+      body.value = t.body;
+      // Always show the top of the message.
+      body.setSelectionRange(0, 0);
+      body.scrollTop = 0;
+    };
+    fill(templates[0].id);
+
+    modal.querySelectorAll('input[name="template"]').forEach((radio) =>
+      radio.addEventListener('change', () => fill(radio.value)),
+    );
+
+    document.querySelectorAll('[data-open-email]').forEach((el) =>
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        status.textContent = '';
+        document.getElementById('email-address').textContent = address();
+        modal.showModal();
+        body.scrollTop = 0;
+      }),
+    );
+
+    // Close when clicking the backdrop.
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    const copy = async (button, text, ok, selectTarget) => {
+      const label = button.dataset.label;
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = ok;
+        button.classList.add('done');
+        status.textContent = ok;
+      } catch {
+        // Clipboard blocked: select the text so the visitor can press ⌘C / Ctrl+C.
+        if (selectTarget instanceof HTMLTextAreaElement) {
+          selectTarget.focus();
+          selectTarget.select();
+        } else if (selectTarget) {
+          const range = document.createRange();
+          range.selectNodeContents(selectTarget);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+        const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+        button.textContent = mac ? 'Press ⌘C' : 'Press Ctrl+C';
+        status.textContent = 'Text selected. Press copy on your keyboard.';
+      }
+      setTimeout(() => {
+        button.textContent = label;
+        button.classList.remove('done');
+      }, 2000);
+    };
+
+    const addressBtn = document.getElementById('email-copy-address');
+    addressBtn.addEventListener('click', () =>
+      copy(addressBtn, address(), 'Copied ✓', document.getElementById('email-address')),
+    );
+
+    const messageBtn = document.getElementById('email-copy');
+    messageBtn.addEventListener('click', () =>
+      copy(messageBtn, `Subject: ${subject.value}\n\n${body.value}`, 'Message copied ✓', body),
+    );
+  })();
+</script>
+
+<style>
+  .modal {
+    width: min(560px, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+    border: 0;
+    border-radius: var(--radius-lg);
+    padding: 1.5rem 1.75rem;
+    background: var(--bg-elevated);
+    color: var(--ink);
+    box-shadow: 0 30px 80px -30px rgb(0 0 0 / 0.45);
+  }
+  .modal[open] { animation: pop 0.22s ease-out; }
+  .modal::backdrop {
+    background: color-mix(in srgb, var(--ink) 35%, transparent);
+    backdrop-filter: blur(3px);
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(12px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+  .close-row { display: flex; justify-content: flex-end; margin: -0.5rem -0.5rem 0 0; }
+  .close {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  h2 { margin-bottom: 0.3rem; }
+  .hint { color: var(--ink-soft); margin-bottom: 1rem; }
+  .chips {
+    border: 0;
+    padding: 0;
+    margin: 0 0 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .chip span {
+    display: inline-block;
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .chip span:hover { transform: translateY(-1px); }
+  .chip input:checked + span { background: var(--pink); border-color: transparent; }
+  .chip input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .field { display: grid; gap: 0.3rem; margin-bottom: 0.75rem; font-weight: 600; font-size: 0.9rem; }
+  .field input,
+  .field textarea {
+    font: inherit;
+    font-weight: 400;
+    font-size: 1rem;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 0.7rem 0.9rem;
+    resize: vertical;
+  }
+  .to {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--pink);
+    border-radius: var(--radius-md);
+    padding: 0.45rem 0.45rem 0.45rem 0.9rem;
+  }
+  .address {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  .copy-btn {
+    flex: none;
+    border: 0;
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 650;
+    background: var(--bg-elevated);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .copy-message {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.3rem;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 650;
+  }
+  .copy-btn.done,
+  .copy-message.done { background: var(--sage); color: var(--ink); border-color: transparent; }
+</style>
