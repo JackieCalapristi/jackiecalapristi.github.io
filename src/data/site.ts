@@ -8,7 +8,9 @@ export const site = {
   description:
     'Senior software engineer in Seattle. Professional work, side quests, and notes on building things.',
   location: 'Seattle, WA',
-  email: 'jackie.lc11@gmail.com',
+  // Email is stored reversed + base64-encoded and only decoded in the browser when someone
+  // clicks "Open in my email app", so it never appears as plain text in the page or the repo.
+  emailEncoded: 'bW9jLmxpYW1nQDExY2wuZWlrY2Fq',
   // Drop the PDF in public/ with this name and the resume links appear automatically.
   resumePath: '/Jackie_Calapristi_Resume.pdf',
 };
