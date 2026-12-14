@@ -6,25 +6,25 @@ const templates = [
     id: 'hi',
     label: '👋 Just saying hi',
     subject: 'Hello from your website!',
-    body: "Hi Jackie,\n\nI came across your website and wanted to say hi!\n\nCheers,\n",
+    body: "Hi Jackie,\n\nI came across your website and wanted to say hi!\n\nCheers,\n[Your name]",
   },
   {
     id: 'role',
     label: '💼 A role',
     subject: 'An opportunity you might like',
-    body: "Hi Jackie,\n\nI came across your website and wanted to reach out about a role on my team. Here's a bit about it:\n\n\nWould you be open to a quick chat?\n\nThanks,\n",
+    body: "Hi Jackie,\n\nI came across your website and wanted to reach out about a role on my team. Here's a bit about it:\n\n[Role, team, and location]\n\nWould you be open to a quick chat?\n\nThanks,\n[Your name]",
   },
   {
     id: 'talk',
     label: '🎤 Speaking',
     subject: 'Speaking invitation',
-    body: "Hi Jackie,\n\nI'm organizing an event and would love to have you speak. Here are the details:\n\n\nLet me know if you're interested!\n\nThanks,\n",
+    body: "Hi Jackie,\n\nI'm organizing an event and would love to have you speak. Here are the details:\n\n[Event name, date, and topic]\n\nLet me know if you're interested!\n\nThanks,\n[Your name]",
   },
   {
     id: 'coffee',
     label: '☕ Coffee chat',
     subject: 'Coffee chat?',
-    body: "Hi Jackie,\n\nI came across your website and would love to grab a coffee sometime to chat about engineering, AI, or whatever's on your mind.\n\nWould you be up for it?\n\nThanks,\n",
+    body: "Hi Jackie,\n\nI came across your website and would love to grab a coffee sometime to chat about engineering, AI, or whatever's on your mind.\n\nWould you be up for it?\n\nThanks,\n[Your name]",
   },
 ];
 ---
@@ -87,8 +87,20 @@ const templates = [
     };
     fill(templates[0].id);
 
+    // Select the first [placeholder] so the visitor can type right over it.
+    const selectPlaceholder = () => {
+      const start = body.value.indexOf('[');
+      const end = body.value.indexOf(']', start);
+      if (start === -1 || end === -1) return;
+      body.focus();
+      body.setSelectionRange(start, end + 1);
+    };
+
     modal.querySelectorAll('input[name="template"]').forEach((radio) =>
-      radio.addEventListener('change', () => fill(radio.value)),
+      radio.addEventListener('change', () => {
+        fill(radio.value);
+        selectPlaceholder();
+      }),
     );
 
     document.querySelectorAll('[data-open-email]').forEach((el) =>
