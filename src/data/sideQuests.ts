@@ -19,6 +19,20 @@ export type Quest = {
 
 export const quests: Quest[] = [
   {
+    slug: 'lyric-lab',
+    name: 'Lyric Lab',
+    emoji: '🎤',
+    tagline: 'Taylor Swift’s lyrics, by the numbers.',
+    description:
+      'Ten data experiments across all twelve albums: every swear word by era, what her songs are really about, the places, times and weather she sings, and more. Built with Astro from open song data, with counts only, never lyrics.',
+    status: 'Built',
+    year: '2026',
+    tags: ['Data viz', 'Astro'],
+    url: 'https://jackiecalapristi.com/lyric-lab/',
+    color: 'lavender',
+    featured: true,
+  },
+  {
     slug: 'talk-plant-to-me',
     name: 'Talk Plant To Me',
     emoji: '🪴',
@@ -88,18 +102,6 @@ export const quests: Quest[] = [
     tags: ['Data viz', 'Seattle'],
     repo: 'should-i-take-vitamin-d',
     color: 'butter',
-  },
-  {
-    slug: 'swiftie-data',
-    name: 'Lyric Lab',
-    emoji: '🎤',
-    tagline: 'Taylor Swift’s discography as a dataset.',
-    description:
-      'A lyric explorer and a set of charts: word choice by era, how often she swears over time, and more. Built from open song data, with stats only and no full lyrics re-published.',
-    status: 'Planned',
-    tags: ['Data viz'],
-    repo: 'lyric-lab',
-    color: 'lavender',
   },
   {
     slug: 'era-watch',
