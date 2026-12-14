@@ -1,0 +1,165 @@
+export type QuestStatus = 'Built' | 'In progress' | 'Next up' | 'Planned' | 'Someday';
+
+export type Quest = {
+  slug: string;
+  name: string;
+  emoji: string;
+  tagline: string;
+  description: string;
+  status: QuestStatus;
+  tags: string[];
+  repo?: string; // planned repo name, each quest lives in its own repo
+  url?: string;
+  year?: string;
+  /** Written by hand, without AI coding tools */
+  noAI?: boolean;
+  color: 'sage' | 'butter' | 'lavender' | 'peach' | 'sky' | 'pink';
+  featured?: boolean;
+};
+
+export const quests: Quest[] = [
+  {
+    slug: 'simple-tetris',
+    name: 'Tetris',
+    emoji: '🧱',
+    tagline: 'Tetris built with nothing but React and hooks.',
+    description:
+      'A simple Tetris game using only React and React Hooks. The jury is still out on whether that was a good idea, but I learned a lot and had a lot of fun making it.',
+    status: 'Built',
+    year: '2020',
+    noAI: true,
+    tags: ['Game', 'React'],
+    url: 'https://github.com/JackieCalapristi/simple-tetris',
+    color: 'lavender',
+    featured: true,
+  },
+  {
+    slug: 'gatsby-boilerplate-blog',
+    name: 'Boilerplate Blog',
+    emoji: '📝',
+    tagline: 'A Gatsby starter for the blog of your dreams.',
+    description:
+      'A boilerplate blog powered by Gatsby, Netlify, React Hooks, the Context API, GraphQL, and styled-components. Fork it and make it yours.',
+    status: 'Built',
+    year: '2020',
+    noAI: true,
+    tags: ['Gatsby', 'GraphQL'],
+    url: 'https://github.com/JackieCalapristi/gatsby-boilerplate-blog',
+    color: 'butter',
+    featured: true,
+  },
+  {
+    slug: 'tmdb-movies-app',
+    name: 'Movie App',
+    emoji: '🍿',
+    tagline: 'Browse movies with The Movie Database API.',
+    description:
+      'A movie browsing app built with React Hooks and styled-components, powered by The Movie Database (TMDB) API and deployed on Netlify.',
+    status: 'Built',
+    year: '2020',
+    noAI: true,
+    tags: ['React', 'API'],
+    url: 'https://github.com/JackieCalapristi/tmdb-movies-app',
+    color: 'sky',
+    featured: true,
+  },
+  {
+    slug: 'talk-plant-to-me',
+    name: 'Talk Plant To Me',
+    emoji: '🪴',
+    tagline: 'A cozy field guide for plant parents.',
+    description:
+      'A rebuild of my 2020 plant app. Search a plant, learn how to keep it alive, and keep a little shelf of the ones you own. Originally a wrapper around the Trefle API, now with a fallback data source so it never dies again.',
+    status: 'Next up',
+    tags: ['API', 'UI'],
+    repo: 'talk-plant-to-me',
+    color: 'sage',
+  },
+  {
+    slug: 'should-i-take-vitamin-d',
+    name: 'Should I Take Vitamin D?',
+    emoji: '☀️',
+    tagline: 'Seattle daylight, charted.',
+    description:
+      'Daylight hours and sun angle for Seattle, every day, across the years. It shows when the sun is high enough for your skin to make vitamin D, and when it isn’t (spoiler: most of the winter).',
+    status: 'Next up',
+    tags: ['Data viz', 'Seattle'],
+    repo: 'should-i-take-vitamin-d',
+    color: 'butter',
+  },
+  {
+    slug: 'swiftie-data',
+    name: 'Lyric Lab',
+    emoji: '🎤',
+    tagline: 'Taylor Swift’s discography as a dataset.',
+    description:
+      'A lyric explorer and a set of charts: word choice by era, how often she swears over time, and more. Built from open song data, with stats only and no full lyrics re-published.',
+    status: 'Planned',
+    tags: ['Data viz'],
+    repo: 'lyric-lab',
+    color: 'lavender',
+  },
+  {
+    slug: 'era-watch',
+    name: 'Era Watch',
+    emoji: '🔮',
+    tagline: 'When will the next album drop?',
+    description:
+      'A timeline of every album announcement, how long it was from announcement to release, and a tongue-in-cheek prediction for the next one (Rep TV? Debut TV?).',
+    status: 'Planned',
+    tags: ['Data viz', 'Just for fun'],
+    repo: 'era-watch',
+    color: 'pink',
+  },
+  {
+    slug: 'perfection-tracker',
+    name: 'Perfection Tracker',
+    emoji: '🌾',
+    tagline: 'A season-by-season checklist for Stardew Valley perfection.',
+    description:
+      'Every perfection requirement, grouped by season, with what you can do today and what you need to plan ahead for. Saves locally. A fan project, not affiliated with ConcernedApe.',
+    status: 'Planned',
+    tags: ['Games', 'Checklist'],
+    repo: 'perfection-tracker',
+    color: 'peach',
+  },
+  {
+    slug: 'fire-calculators',
+    name: 'FIRE Calculators',
+    emoji: '🔥',
+    tagline: 'FIRE, Lean FIRE, and Coast FIRE. Run the numbers.',
+    description:
+      'A small set of calculators that show the math behind each flavor of financial independence. For learning and playing with numbers, not financial advice.',
+    status: 'Planned',
+    tags: ['Calculators'],
+    repo: 'fire-calculators',
+    color: 'sky',
+  },
+  {
+    slug: 'interview-valley',
+    name: 'Interview Valley',
+    emoji: '🧑‍🌾',
+    tagline: 'A cozy farming game that secretly makes you great at coding interviews.',
+    description:
+      'Grow crops by solving problems. New tools, areas, and topics unlock as you level up, so data structures arrive the way new seasons do.',
+    status: 'Someday',
+    tags: ['Game', 'Learning'],
+    repo: 'interview-valley',
+    color: 'sage',
+  },
+  {
+    slug: 'tidy-up',
+    name: 'Tidy Up',
+    emoji: '🧺',
+    tagline: 'A cozy sorting game.',
+    description:
+      'A relaxing put-everything-where-it-belongs game, in the spirit of the sorting games I love. Very much a someday quest.',
+    status: 'Someday',
+    tags: ['Game'],
+    repo: 'tidy-up',
+    color: 'lavender',
+  },
+];
+
+export const builtQuests = quests.filter((q) => q.status === 'Built');
+export const plannedQuests = quests.filter((q) => q.status !== 'Built');

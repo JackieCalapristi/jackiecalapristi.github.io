@@ -1,0 +1,208 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Sparkle from '../components/Sparkle.astro';
+import QuestCard from '../components/QuestCard.astro';
+import { quests } from '../data/sideQuests';
+import { showSideQuests } from '../data/site';
+import { jobs } from '../data/work';
+import { externalPosts, talks } from '../data/appearances';
+import { getResumeUrl } from '../lib/resume';
+const resumeUrl = getResumeUrl();
+
+const posts = await getCollection('blog', ({ data }) => !data.draft);
+const featured = quests.filter((q) => q.featured && q.status === 'Built');
+
+const latest = [
+  ...posts.map((p) => ({
+    title: p.data.title,
+    href: `/blog/${p.id}/`,
+    date: p.data.pubDate,
+    where: undefined as string | undefined,
+  })),
+  ...externalPosts.map((p) => ({ title: p.title, href: p.url, date: p.pubDate, where: p.publication })),
+  ...talks
+    .filter((t) => t.url)
+    .map((t) => ({ title: t.title, href: t.url!, date: t.date, where: `Talk · ${t.event}` })),
+]
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+  .slice(0, 5);
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' });
+---
+
+<Base>
+  <section class="hero">
+    <Sparkle class="s1" size={34} />
+    <Sparkle class="s2" size={20} delay={1.2} />
+    <p class="eyebrow">Senior software engineer</p>
+    <h1>Hi, I'm Jackie.<br /><span class="soft">I build things.</span></h1>
+    <p class="lede">
+      I build AI-powered products at Calendly by day. Outside of work I write about engineering,
+      give the occasional talk, and dream up side quests: cozy games, data visualizations, and tiny
+      tools.
+    </p>
+    <div class="ctas">
+      <a class="btn primary" href="/work/">See my work →</a>
+      <a class="btn" href="/about/">More about me</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Career so far</h2>
+      {resumeUrl ? <a href={resumeUrl}>Résumé (PDF) →</a> : <a href="/work/">All work →</a>}
+    </div>
+    <ol class="timeline">
+      {
+        jobs.map((job) => (
+          <li>
+            <span class="mono years">{job.years}</span>
+            <div>
+              <h3>
+                {job.role} <span class="at">at</span> {job.company}
+                {job.note && <span class="pill">{job.note}</span>}
+              </h3>
+              <p>{job.blurb}</p>
+              {job.highlights && (
+                <ul class="highlights">
+                  {job.highlights.map((h) => (
+                    <li>{h.url ? <a href={h.url} target="_blank" rel="noopener">{h.text} ↗</a> : h.text}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  {
+    showSideQuests && (
+  <section class="section">
+        <div class="section-head">
+          <h2>Side quests</h2>
+          <a href="/side-quests/">All quests →</a>
+        </div>
+        <div class="bento">
+          {featured.map((q, i) => <QuestCard quest={q} big={i === 0} />)}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Latest writing & talks</h2>
+      <a href="/blog/">See all →</a>
+    </div>
+    <ul class="latest">
+      {
+        latest.map((item) => {
+          const external = item.href.startsWith('http');
+          return (
+            <li>
+              <a href={item.href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>
+                <span class="title">
+                  {item.title}
+                  {item.where && <span class="where">{item.where} ↗</span>}
+                </span>
+                <time class="mono" datetime={item.date.toISOString()}>{fmt(item.date)}</time>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="card tint-butter say-hi">
+      <div>
+        <h2>Say hi 👋</h2>
+        <p>Want to talk shop, swap Stardew strategies, or recommend a sorting game? I'd love to hear from you.</p>
+      </div>
+      <a class="btn primary" href="/contact/">Get in touch</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; padding-top: 1rem; }
+  .soft { color: var(--accent); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  :global(.s1) { position: absolute; right: 8%; top: 0; }
+  :global(.s2) { position: absolute; right: 22%; top: 34%; color: var(--ink) !important; }
+
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 2px dashed var(--line);
+  }
+  .timeline > li {
+    position: relative;
+    display: grid;
+    gap: 0.25rem;
+    padding: 0 0 2rem 1.5rem;
+  }
+  .timeline > li::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 0.35rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+  .timeline > li:first-child::before { background: var(--accent); }
+  .timeline h3 { font-size: 1.2rem; margin: 0 0 0.35rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.5rem; }
+  .timeline .at { color: var(--ink-soft); font-weight: 500; }
+  .timeline p { margin: 0; color: var(--ink-soft); }
+  .highlights { margin: 0.5rem 0 0; padding-left: 1.1rem; font-size: 0.95rem; }
+  @media (min-width: 640px) {
+    .timeline > li { grid-template-columns: 10.5rem 1fr; gap: 1rem; }
+  }
+
+  .latest { list-style: none; margin: 0; padding: 0; }
+  .latest a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1rem 0.25rem;
+    border-bottom: 1px dashed var(--line);
+    color: var(--ink);
+    text-decoration: none;
+    transition: padding 0.15s ease;
+  }
+  .latest a:hover { padding-left: 0.75rem; }
+  .latest a:hover .title { color: var(--accent); }
+  .latest .title { font-weight: 600; font-size: 1.1rem; display: flex; flex-direction: column; }
+  .latest .where { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; color: var(--ink-soft); }
+  .latest time { white-space: nowrap; }
+
+  .bento {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 640px) {
+    .bento { grid-template-columns: 1fr 1fr; }
+    .bento > :global(.big) { grid-column: span 2; }
+  }
+
+  .say-hi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 2rem;
+  }
+  .say-hi h2 { margin-bottom: 0.3rem; }
+  .say-hi p { margin: 0; max-width: 42ch; }
+</style>

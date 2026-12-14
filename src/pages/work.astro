@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import { jobs, openSource } from '../data/work';
+import { getResumeUrl } from '../lib/resume';
+const resumeUrl = getResumeUrl();
+---
+
+<Base title="Work" description="Professional work and open source">
+  <p class="eyebrow">Professional work</p>
+  <h1>Work</h1>
+  <p class="lede">13+ years of shipping software, mostly at startups, three of which were later acquired.</p>
+  {resumeUrl && <p><a class="btn primary" href={resumeUrl}>Download my résumé (PDF)</a></p>}
+
+  <ol class="jobs">
+    {
+      jobs.map((job) => (
+        <li class:list={['card', `tint-${job.color}`]}>
+          <div class="head">
+            <div>
+              <h2>
+                {job.url ? <a href={job.url} target="_blank" rel="noopener">{job.company}</a> : job.company}
+              </h2>
+              <p class="role">{job.role}</p>
+            </div>
+            <span class="mono">{job.years}</span>
+          </div>
+          <p>{job.blurb}</p>
+          {job.highlights && (
+            <ul class="highlights">
+              {job.highlights.map((h) => (
+                <li>{h.url ? <a href={h.url} target="_blank" rel="noopener">{h.text} ↗</a> : h.text}</li>
+              ))}
+            </ul>
+          )}
+          {job.note && <span class="pill">{job.note}</span>}
+        </li>
+      ))
+    }
+  </ol>
+
+  <section class="section">
+    <h2>Open source</h2>
+    <ul class="oss">
+      {
+        openSource.map((p) => (
+          <li>
+            <a href={p.url} target="_blank" rel="noopener">{p.name}</a>
+            <span class="mono"> · {p.year}</span>
+            <p>{p.blurb}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .jobs {
+    list-style: none;
+    margin: 3rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  h2 { font-size: 1.6rem; margin: 0; }
+  h2 a { color: var(--ink); text-decoration: none; }
+  h2 a:hover { text-decoration: underline; }
+  .role { margin: 0.1rem 0 0.8rem; color: var(--ink-soft); font-weight: 500; }
+  .highlights { margin: -0.4rem 0 1rem; padding-left: 1.1rem; font-size: 0.95rem; }
+  .oss { padding-left: 1.1rem; }
+  .oss a { font-weight: 600; }
+  .oss p { margin: 0.2rem 0 0; color: var(--ink-soft); }
+</style>
