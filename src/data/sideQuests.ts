@@ -42,7 +42,7 @@ export const quests: Quest[] = [
     status: 'Built',
     year: '2026',
     tags: ['Taylor Swift', 'Data viz'],
-    url: 'https://github.com/JackieCalapristi/next-tswift-album-prediction-model',
+    url: 'https://jackiecalapristi.com/next-tswift-album-prediction-model/',
     color: 'pink',
   },
   {
