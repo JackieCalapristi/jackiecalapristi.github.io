@@ -47,6 +47,20 @@ export const quests: Quest[] = [
     featured: true,
   },
   {
+    slug: 'should-i-take-vitamin-d',
+    name: 'Should I take Vitamin D today?',
+    emoji: '☀️',
+    tagline: 'A daily vitamin D check for Seattle.',
+    description:
+      'Weighs the last 90 days of Seattle UV, the week’s forecast and a typical year against your skin, time outside and diet, then gives a plain answer. Spoiler: most winters, yes. Built with Astro on Open-Meteo weather data.',
+    status: 'Built',
+    year: '2026',
+    tags: ['Data viz', 'Seattle'],
+    url: 'https://sunless-in-seattle.netlify.app',
+    color: 'butter',
+    featured: true,
+  },
+  {
     slug: 'talk-bird-to-me',
     name: 'Talk Bird To Me',
     emoji: '🐦',
@@ -104,18 +118,6 @@ export const quests: Quest[] = [
     url: 'https://github.com/JackieCalapristi/tmdb-movies-app',
     color: 'sky',
     featured: true,
-  },
-  {
-    slug: 'should-i-take-vitamin-d',
-    name: 'Should I Take Vitamin D?',
-    emoji: '☀️',
-    tagline: 'Seattle daylight, charted.',
-    description:
-      'Daylight hours and sun angle for Seattle, every day, across the years. It shows when the sun is high enough for your skin to make vitamin D, and when it isn’t (spoiler: most of the winter).',
-    status: 'Next up',
-    tags: ['Data viz', 'Seattle'],
-    repo: 'should-i-take-vitamin-d',
-    color: 'butter',
   },
   {
     slug: 'era-watch',
