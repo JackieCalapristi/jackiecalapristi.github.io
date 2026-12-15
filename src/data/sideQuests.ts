@@ -14,10 +14,24 @@ export type Quest = {
   /** Written by hand, without AI coding tools */
   noAI?: boolean;
   color: 'sage' | 'butter' | 'lavender' | 'peach' | 'sky' | 'pink';
-  featured?: boolean;
 };
 
+// The order here is the order on the Side Quests page: related quests sit together
+// so their shared tags read as pairs.
 export const quests: Quest[] = [
+  {
+    slug: 'next-album-prediction',
+    name: 'When will Taylor Swift’s next album drop?',
+    emoji: '🔮',
+    tagline: 'A prediction model.',
+    description:
+      'Twenty years of announcements and release dates, a forecast you can tweak, and a check of how it would have called every past album. Spoiler: Fall 2027. Built with Astro.',
+    status: 'Built',
+    year: '2026',
+    tags: ['Taylor Swift', 'Data viz'],
+    url: 'https://github.com/JackieCalapristi/next-tswift-album-prediction-model',
+    color: 'pink',
+  },
   {
     slug: 'lyric-lab',
     name: 'Lyric Lab',
@@ -27,10 +41,9 @@ export const quests: Quest[] = [
       'Ten data experiments across all twelve albums: every swear word by era, what her songs are really about, the places, times and weather she sings, and more. Built with Astro from open song data.',
     status: 'Built',
     year: '2026',
-    tags: ['Data viz', 'Astro'],
+    tags: ['Taylor Swift', 'Data viz'],
     url: 'https://jackiecalapristi.com/lyric-lab/',
     color: 'lavender',
-    featured: true,
   },
   {
     slug: 'talk-plant-to-me',
@@ -44,21 +57,6 @@ export const quests: Quest[] = [
     tags: ['Astro', 'API'],
     url: 'https://talk-plant-to-me.netlify.app',
     color: 'sage',
-    featured: true,
-  },
-  {
-    slug: 'should-i-take-vitamin-d',
-    name: 'Should I take Vitamin D today?',
-    emoji: '☀️',
-    tagline: 'A daily vitamin D check for Seattle.',
-    description:
-      'Weighs the last 90 days of Seattle UV, the week’s forecast and a typical year against your skin, time outside and diet, then gives a plain answer. Spoiler: most winters, yes. Built with Astro on Open-Meteo weather data.',
-    status: 'Built',
-    year: '2026',
-    tags: ['Data viz', 'Seattle'],
-    url: 'https://sunless-in-seattle.netlify.app',
-    color: 'butter',
-    featured: true,
   },
   {
     slug: 'talk-bird-to-me',
@@ -72,7 +70,19 @@ export const quests: Quest[] = [
     tags: ['Astro', 'API'],
     url: 'https://talk-bird-to-me.netlify.app',
     color: 'sky',
-    featured: true,
+  },
+  {
+    slug: 'should-i-take-vitamin-d',
+    name: 'Should I take Vitamin D today?',
+    emoji: '☀️',
+    tagline: 'A daily vitamin D check for Seattle.',
+    description:
+      'Weighs the last 90 days of Seattle UV, the week’s forecast and a typical year against your skin, time outside and diet, then gives a plain answer. Spoiler: most winters, yes. Built with Astro on Open-Meteo weather data.',
+    status: 'Built',
+    year: '2026',
+    tags: ['Data viz', 'API', 'Seattle'],
+    url: 'https://sunless-in-seattle.netlify.app',
+    color: 'butter',
   },
   {
     slug: 'simple-tetris',
@@ -87,7 +97,6 @@ export const quests: Quest[] = [
     tags: ['Game', 'React'],
     url: 'https://github.com/JackieCalapristi/simple-tetris',
     color: 'lavender',
-    featured: true,
   },
   {
     slug: 'gatsby-boilerplate-blog',
@@ -102,7 +111,6 @@ export const quests: Quest[] = [
     tags: ['Gatsby', 'GraphQL'],
     url: 'https://github.com/JackieCalapristi/gatsby-boilerplate-blog',
     color: 'butter',
-    featured: true,
   },
   {
     slug: 'tmdb-movies-app',
@@ -117,19 +125,6 @@ export const quests: Quest[] = [
     tags: ['React', 'API'],
     url: 'https://github.com/JackieCalapristi/tmdb-movies-app',
     color: 'sky',
-    featured: true,
-  },
-  {
-    slug: 'era-watch',
-    name: 'Era Watch',
-    emoji: '🔮',
-    tagline: 'When will the next album drop?',
-    description:
-      'A timeline of every album announcement, how long it was from announcement to release, and a tongue-in-cheek prediction for the next one (Rep TV? Debut TV?).',
-    status: 'Planned',
-    tags: ['Data viz', 'Just for fun'],
-    repo: 'era-watch',
-    color: 'pink',
   },
   {
     slug: 'perfection-tracker',
@@ -181,5 +176,14 @@ export const quests: Quest[] = [
   },
 ];
 
+/** The three quests on the home page, in order: the first is the big card. Picked for
+ *  variety (one of each kind), not just the first three. A quest that isn't Built is
+ *  skipped and the next Built quest fills its place. */
+const homeSlugs = ['next-album-prediction', 'talk-plant-to-me', 'should-i-take-vitamin-d'];
+
 export const builtQuests = quests.filter((q) => q.status === 'Built');
 export const plannedQuests = quests.filter((q) => q.status !== 'Built');
+export const homeQuests = [
+  ...homeSlugs.map((slug) => builtQuests.find((q) => q.slug === slug)).filter((q): q is Quest => !!q),
+  ...builtQuests.filter((q) => !homeSlugs.includes(q.slug)),
+].slice(0, 3);
