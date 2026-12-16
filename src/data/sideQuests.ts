@@ -20,6 +20,32 @@ export type Quest = {
 // so their shared tags read as pairs.
 export const quests: Quest[] = [
   {
+    slug: 'next-album-prediction',
+    name: 'When will Taylor Swift’s next album drop?',
+    emoji: '🔮',
+    tagline: 'A prediction model.',
+    description:
+      'Twenty years of announcements and release dates, a forecast you can tweak, and a check of how it would have called every past album. Spoiler: Fall 2027. Built with Astro.',
+    status: 'Built',
+    year: '2026',
+    tags: ['Taylor Swift', 'Data viz'],
+    url: 'https://jackiecalapristi.com/next-tswift-album-prediction-model/',
+    color: 'pink',
+  },
+  {
+    slug: 'lyric-lab',
+    name: 'Lyric Lab',
+    emoji: '🎤',
+    tagline: 'Taylor Swift’s lyrics, by the numbers.',
+    description:
+      'Ten data experiments across all twelve albums: every swear word by era, what her songs are really about, the places, times and weather she sings, and more. Built with Astro from open song data.',
+    status: 'Built',
+    year: '2026',
+    tags: ['Taylor Swift', 'Data viz'],
+    url: 'https://jackiecalapristi.com/lyric-lab/',
+    color: 'lavender',
+  },
+  {
     slug: 'perfection-tracker',
     name: 'A Stardew Valley Perfection Tracker',
     emoji: '🌾',
@@ -44,32 +70,6 @@ export const quests: Quest[] = [
     tags: ['Data viz', 'API', 'Seattle'],
     url: 'https://sunless-in-seattle.netlify.app',
     color: 'butter',
-  },
-  {
-    slug: 'lyric-lab',
-    name: 'Lyric Lab',
-    emoji: '🎤',
-    tagline: 'Taylor Swift’s lyrics, by the numbers.',
-    description:
-      'Ten data experiments across all twelve albums: every swear word by era, what her songs are really about, the places, times and weather she sings, and more. Built with Astro from open song data.',
-    status: 'Built',
-    year: '2026',
-    tags: ['Taylor Swift', 'Data viz'],
-    url: 'https://jackiecalapristi.com/lyric-lab/',
-    color: 'lavender',
-  },
-  {
-    slug: 'next-album-prediction',
-    name: 'When will Taylor Swift’s next album drop?',
-    emoji: '🔮',
-    tagline: 'A prediction model.',
-    description:
-      'Twenty years of announcements and release dates, a forecast you can tweak, and a check of how it would have called every past album. Spoiler: Fall 2027. Built with Astro.',
-    status: 'Built',
-    year: '2026',
-    tags: ['Taylor Swift', 'Data viz'],
-    url: 'https://jackiecalapristi.com/next-tswift-album-prediction-model/',
-    color: 'pink',
   },
   {
     slug: 'talk-plant-to-me',
