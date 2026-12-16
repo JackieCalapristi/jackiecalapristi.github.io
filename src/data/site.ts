@@ -26,6 +26,7 @@ const allNav = [
   { href: '/about/', label: 'About', icon: '🌱' },
   { href: '/work/', label: 'Work', icon: '💼' },
   { href: '/side-quests/', label: 'Side Quests', icon: '🗺️' },
+  { href: '/cool-pages/', label: 'Cool Pages', icon: '🌐' },
   { href: '/blog/', label: 'Blog', icon: '✍️' },
   { href: '/contact/', label: 'Contact', icon: '💌' },
 ];
