@@ -20,6 +20,32 @@ export type Quest = {
 // so their shared tags read as pairs.
 export const quests: Quest[] = [
   {
+    slug: 'perfection-tracker',
+    name: 'A Stardew Valley Perfection Tracker',
+    emoji: '🌾',
+    tagline: 'A cozy, season-by-season checklist for perfection.',
+    description:
+      'Everything perfection asks for, sorted by season: crops, forage, fish, recipes, festivals, and a little birthday calendar for each season, all with the game’s own sprites. Ticks save in your browser. Built with Astro. A fan project, not affiliated with ConcernedApe.',
+    status: 'Built',
+    year: '2026',
+    tags: ['Stardew Valley', 'Checklist'],
+    url: 'https://jackiecalapristi.com/stardew-perfection-tracker/',
+    color: 'peach',
+  },
+  {
+    slug: 'should-i-take-vitamin-d',
+    name: 'Should I take Vitamin D today?',
+    emoji: '☀️',
+    tagline: 'A daily vitamin D check for Seattle.',
+    description:
+      'Weighs the last 90 days of Seattle UV, the week’s forecast and a typical year against your skin, time outside and diet, then gives a plain answer. Spoiler: most winters, yes. Built with Astro on Open-Meteo weather data.',
+    status: 'Built',
+    year: '2026',
+    tags: ['Data viz', 'API', 'Seattle'],
+    url: 'https://sunless-in-seattle.netlify.app',
+    color: 'butter',
+  },
+  {
     slug: 'lyric-lab',
     name: 'Lyric Lab',
     emoji: '🎤',
@@ -70,32 +96,6 @@ export const quests: Quest[] = [
     tags: ['Astro', 'API'],
     url: 'https://talk-bird-to-me.netlify.app',
     color: 'sky',
-  },
-  {
-    slug: 'should-i-take-vitamin-d',
-    name: 'Should I take Vitamin D today?',
-    emoji: '☀️',
-    tagline: 'A daily vitamin D check for Seattle.',
-    description:
-      'Weighs the last 90 days of Seattle UV, the week’s forecast and a typical year against your skin, time outside and diet, then gives a plain answer. Spoiler: most winters, yes. Built with Astro on Open-Meteo weather data.',
-    status: 'Built',
-    year: '2026',
-    tags: ['Data viz', 'API', 'Seattle'],
-    url: 'https://sunless-in-seattle.netlify.app',
-    color: 'butter',
-  },
-  {
-    slug: 'perfection-tracker',
-    name: 'A Stardew Valley Perfection Tracker',
-    emoji: '🌾',
-    tagline: 'A cozy, season-by-season checklist for perfection.',
-    description:
-      'Everything perfection asks for, sorted by season: crops, forage, fish, recipes, festivals, and a little birthday calendar for each season, all with the game’s own sprites. Ticks save in your browser. Built with Astro. A fan project, not affiliated with ConcernedApe.',
-    status: 'Built',
-    year: '2026',
-    tags: ['Stardew Valley', 'Checklist'],
-    url: 'https://jackiecalapristi.com/stardew-perfection-tracker/',
-    color: 'peach',
   },
   {
     slug: 'simple-tetris',
