@@ -27,13 +27,6 @@ import { coolPages, inspiration, kevinsExperiments, formatAdded } from '../data/
         web app ideas I'd been sitting on.
       </p>
       <p>
-        I get to work alongside him at Calendly, where he's a Staff Software Engineer, and it's been a real joy to see a colleague build with so much curiosity and care. His
-        <a href={inspiration.experimentsUrl} target="_blank" rel="noopener">Experiments</a> are a
-        wonderful place to start, and his
-        <a href={inspiration.fieldNotesUrl} target="_blank" rel="noopener">Field Notes</a> are worth a
-        slow read with a cup of coffee.
-      </p>
-      <p>
         This page is borrowed from his
         <a href={inspiration.coolPagesUrl} target="_blank" rel="noopener">Cool Pages</a>, too, where he
         very kindly featured my Side Quests. Go wander his!
@@ -108,9 +101,13 @@ import { coolPages, inspiration, kevinsExperiments, formatAdded } from '../data/
     gap: 0.85rem;
     grid-template-columns: 1fr;
   }
-  /* Three across once there's room, else one per row (never a lonely 2 + 1) */
-  @media (min-width: 1150px) {
-    .exp-grid { grid-template-columns: repeat(3, 1fr); }
+  /* A little square: the first experiment spans the top, the other two pair up beneath it */
+  @media (min-width: 560px) {
+    .exp-grid { grid-template-columns: 1fr 1fr; }
+    .exp:first-child { grid-column: span 2; }
+    .exp:first-child h4 { font-size: 1.5rem; }
+    .exp:first-child .exp-emoji { font-size: 2.8rem; }
+    .exp:first-child p { max-width: 52ch; }
   }
   .exp {
     display: flex;
