@@ -20,6 +20,19 @@ export type Quest = {
 // so their shared tags read as pairs.
 export const quests: Quest[] = [
   {
+    slug: 'next-album-prediction',
+    name: 'When will Taylor Swift’s next album drop?',
+    emoji: '🔮',
+    tagline: 'A prediction model.',
+    description:
+      'Twenty years of announcements and release dates, a forecast you can tweak, and a check of how it would have called every past album. Spoiler: Fall 2027. Built with Astro.',
+    status: 'Built',
+    year: '2026',
+    tags: ['Taylor Swift', 'Data viz'],
+    url: 'https://jackiecalapristi.com/next-tswift-album-prediction-model/',
+    color: 'pink',
+  },
+  {
     slug: 'lyric-lab',
     name: 'Lyric Lab',
     emoji: '🎤',
@@ -33,17 +46,30 @@ export const quests: Quest[] = [
     color: 'lavender',
   },
   {
-    slug: 'next-album-prediction',
-    name: 'When will Taylor Swift’s next album drop?',
-    emoji: '🔮',
-    tagline: 'A prediction model.',
+    slug: 'perfection-tracker',
+    name: 'A Stardew Valley Perfection Tracker',
+    emoji: '🌾',
+    tagline: 'A cozy, season-by-season checklist for perfection.',
     description:
-      'Twenty years of announcements and release dates, a forecast you can tweak, and a check of how it would have called every past album. Spoiler: Fall 2027. Built with Astro.',
+      'Everything perfection asks for, sorted by season: crops, forage, fish, recipes, festivals, and a little birthday calendar for each season, all with the game’s own sprites. Ticks save in your browser. Built with Astro. A fan project, not affiliated with ConcernedApe.',
     status: 'Built',
     year: '2026',
-    tags: ['Taylor Swift', 'Data viz'],
-    url: 'https://jackiecalapristi.com/next-tswift-album-prediction-model/',
-    color: 'pink',
+    tags: ['Stardew Valley', 'Checklist'],
+    url: 'https://jackiecalapristi.com/stardew-perfection-tracker/',
+    color: 'peach',
+  },
+  {
+    slug: 'should-i-take-vitamin-d',
+    name: 'Should I take Vitamin D today?',
+    emoji: '☀️',
+    tagline: 'A daily vitamin D check for Seattle.',
+    description:
+      'Weighs the last 90 days of Seattle UV, the week’s forecast and a typical year against your skin, time outside and diet, then gives a plain answer. Spoiler: most winters, yes. Built with Astro on Open-Meteo weather data.',
+    status: 'Built',
+    year: '2026',
+    tags: ['Data viz', 'API', 'Seattle'],
+    url: 'https://sunless-in-seattle.netlify.app',
+    color: 'butter',
   },
   {
     slug: 'talk-plant-to-me',
@@ -70,19 +96,6 @@ export const quests: Quest[] = [
     tags: ['Astro', 'API'],
     url: 'https://talk-bird-to-me.netlify.app',
     color: 'sky',
-  },
-  {
-    slug: 'should-i-take-vitamin-d',
-    name: 'Should I take Vitamin D today?',
-    emoji: '☀️',
-    tagline: 'A daily vitamin D check for Seattle.',
-    description:
-      'Weighs the last 90 days of Seattle UV, the week’s forecast and a typical year against your skin, time outside and diet, then gives a plain answer. Spoiler: most winters, yes. Built with Astro on Open-Meteo weather data.',
-    status: 'Built',
-    year: '2026',
-    tags: ['Data viz', 'API', 'Seattle'],
-    url: 'https://sunless-in-seattle.netlify.app',
-    color: 'butter',
   },
   {
     slug: 'simple-tetris',
@@ -125,18 +138,6 @@ export const quests: Quest[] = [
     tags: ['React', 'API'],
     url: 'https://github.com/JackieCalapristi/tmdb-movies-app',
     color: 'sky',
-  },
-  {
-    slug: 'perfection-tracker',
-    name: 'Perfection Tracker',
-    emoji: '🌾',
-    tagline: 'A season-by-season checklist for Stardew Valley perfection.',
-    description:
-      'Every perfection requirement, grouped by season, with what you can do today and what you need to plan ahead for. Saves locally. A fan project, not affiliated with ConcernedApe.',
-    status: 'Planned',
-    tags: ['Games', 'Checklist'],
-    repo: 'perfection-tracker',
-    color: 'peach',
   },
   {
     slug: 'fire-calculators',
