@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Sparkle from '../components/Sparkle.astro';
 import QuestCard from '../components/QuestCard.astro';
-import { quests } from '../data/sideQuests';
+import { homeQuests } from '../data/sideQuests';
 import { showSideQuests } from '../data/site';
 import { jobs } from '../data/work';
 import { externalPosts, talks } from '../data/appearances';
@@ -11,8 +11,8 @@ import { getResumeUrl } from '../lib/resume';
 const resumeUrl = getResumeUrl();
 
 const posts = await getCollection('blog', ({ data }) => !data.draft);
-// One big card plus a row of two: the newest three featured quests.
-const featured = quests.filter((q) => q.featured && q.status === 'Built').slice(0, 3);
+// One big card plus a row of two, picked in sideQuests.ts.
+const featured = homeQuests;
 
 const latest = [
   ...posts.map((p) => ({
