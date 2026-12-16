@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { coolPages, inspiration, formatAdded } from '../data/coolPages';
+import { coolPages, inspiration, kevinsExperiments, formatAdded } from '../data/coolPages';
 ---
 
 <Base title="Cool Pages" description="A little corner of the human web: sites and pages I think are cool">
@@ -13,24 +13,52 @@ import { coolPages, inspiration, formatAdded } from '../data/coolPages';
 
   <section class="section" aria-labelledby="where-it-started">
     <div class="card tint-lavender inspo">
-      <p class="kicker mono">Where this all started</p>
-      <h2 id="where-it-started">
-        <a href={inspiration.url} target="_blank" rel="noopener">{inspiration.name}</a>
-      </h2>
+      <p class="kicker mono">Meet the person · where this all started</p>
+      <h2 id="where-it-started">{inspiration.by}</h2>
+      <p class="site-link">
+        <a href={inspiration.url} target="_blank" rel="noopener">Visit Kevin's website, {inspiration.name} ↗</a>
+      </p>
       <p>
-        <a href={inspiration.url} target="_blank" rel="noopener">{inspiration.name}</a> is the
-        personal site of my colleague <strong>{inspiration.by}</strong>, a {inspiration.role}. Seeing
-        him turn his corner of the internet into a home for experiments is what got me to revamp this
-        site and finally run with the pile of web app ideas I'd been sitting on.
+        Kevin is the reason this page exists, and honestly the reason a lot of this site does.
+        <a href={inspiration.url} target="_blank" rel="noopener">{inspiration.name}</a> is his
+        independent studio for thinking out loud about technology, systems, and how to stay a whole
+        person while the machines get smarter. Watching him fill it with thoughtful essays and small,
+        delightful experiments is what got me to revamp this site and finally run with the pile of
+        web app ideas I'd been sitting on.
+      </p>
+      <p>
+        I get to work alongside him at Calendly, where he's a Staff Software Engineer, and it's been a real joy to see a colleague build with so much curiosity and care. His
+        <a href={inspiration.experimentsUrl} target="_blank" rel="noopener">Experiments</a> are a
+        wonderful place to start, and his
+        <a href={inspiration.fieldNotesUrl} target="_blank" rel="noopener">Field Notes</a> are worth a
+        slow read with a cup of coffee.
       </p>
       <p>
         This page is borrowed from his
-        <a href={inspiration.coolPagesUrl} target="_blank" rel="noopener">Cool Pages</a>, too. Go
-        wander his!
+        <a href={inspiration.coolPagesUrl} target="_blank" rel="noopener">Cool Pages</a>, too, where he
+        very kindly featured my Side Quests. Go wander his!
       </p>
+      <p class="mono added">Added {formatAdded(inspiration.added)}</p>
+
+      <h3 class="exp-title">A few of Kevin's experiments</h3>
+      <div class="exp-grid">
+        {
+          kevinsExperiments.map((e) => (
+            <a href={e.url} class="exp" target="_blank" rel="noopener">
+              <div class="row">
+                <span class="pill">{e.kicker}</span>
+                <span class="exp-emoji" aria-hidden="true">{e.emoji}</span>
+              </div>
+              <h4>{e.name}</h4>
+              <p>{e.description}</p>
+              <span class="mono go">{e.cta} ↗</span>
+            </a>
+          ))
+        }
+      </div>
       <div class="foot">
-        <a class="btn primary" href={inspiration.url} target="_blank" rel="noopener">Visit the404.us ↗</a>
-        <span class="mono">Added {formatAdded(inspiration.added)}</span>
+        <a class="btn primary" href={inspiration.experimentsUrl} target="_blank" rel="noopener">More from Kevin ↗</a>
+        <a class="btn" href={inspiration.url} target="_blank" rel="noopener">Visit the404.us ↗</a>
       </div>
     </div>
   </section>
@@ -71,6 +99,38 @@ import { coolPages, inspiration, formatAdded } from '../data/coolPages';
   .inspo h2 a:hover { color: var(--accent); }
   .inspo p { max-width: 62ch; }
   .kicker { margin: 0; text-transform: uppercase; letter-spacing: 0.08em; }
+  .site-link { margin-top: 0; font-weight: 600; }
+  .added { margin-top: 1rem; }
+
+  .exp-title { margin: 2rem 0 1rem; font-size: 1.35rem; }
+  .exp-grid {
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: 1fr;
+  }
+  /* Three across once there's room, else one per row (never a lonely 2 + 1) */
+  @media (min-width: 1150px) {
+    .exp-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .exp {
+    display: flex;
+    flex-direction: column;
+    padding: 1.2rem;
+    border-radius: var(--radius-md);
+    background: color-mix(in srgb, var(--bg) 70%, transparent);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .exp:hover {
+    transform: translateY(-3px) rotate(-0.4deg);
+    box-shadow: 0 12px 26px -18px color-mix(in srgb, var(--ink) 45%, transparent);
+  }
+  .exp-emoji { font-size: 2.2rem; line-height: 1; transition: transform 0.25s ease; }
+  .exp:hover .exp-emoji { transform: rotate(-10deg) scale(1.12); }
+  .exp h4 { margin: 0.9rem 0 0.4rem; font-size: 1.25rem; }
+  .exp p { margin: 0; color: var(--ink-soft); font-size: 0.93rem; }
+  .exp .go { margin-top: auto; padding-top: 0.9rem; }
   .foot {
     display: flex;
     flex-wrap: wrap;

@@ -21,9 +21,52 @@ export const inspiration = {
   url: 'https://the404.us/',
   coolPagesUrl: 'https://the404.us/cool-pages/',
   by: 'Kevin Glover',
+  firstName: 'Kevin',
   role: 'Staff Software Engineer at Calendly',
+  experimentsUrl: 'https://the404.us/experiments/',
+  fieldNotesUrl: 'https://the404.us/field-notes/',
   added: '2026-12-16',
 };
+
+export type Experiment = {
+  kicker: string;
+  name: string;
+  description: string;
+  url: string;
+  cta: string;
+  emoji: string;
+};
+
+/** A few of Kevin's experiments, featured the way he featured my Side Quests. */
+export const kevinsExperiments: Experiment[] = [
+  {
+    kicker: 'A gentler clock',
+    name: 'Dawn Time',
+    description:
+      'A clock where sunrise is always six o’clock, so the hours stretch and shrink with the seasons. As a Seattleite who barely sees the sun in December, I find this one quietly comforting.',
+    url: 'https://the404.us/experiments/dawn-time/',
+    cta: 'See what time it really is',
+    emoji: '🌅',
+  },
+  {
+    kicker: 'Music, from a seed',
+    name: 'Afterimage FM',
+    description:
+      'Generates a little eight-bar city-pop tune from a seed, right in your browser, with no samples and no server. Hit play and you get a new song every time.',
+    url: 'https://the404.us/experiments/afterimage-fm/',
+    cta: 'Tune in',
+    emoji: '📻',
+  },
+  {
+    kicker: 'Honest about AI',
+    name: 'AI Nutrition Label',
+    description:
+      'Describe how much AI went into a piece of work and get a small, shareable label for it. A thoughtful, practical idea, and very Kevin.',
+    url: 'https://the404.us/experiments/ai-nutrition-label/',
+    cta: 'Make a label',
+    emoji: '🏷️',
+  },
+];
 
 // Newest first.
 export const coolPages: CoolPage[] = [
