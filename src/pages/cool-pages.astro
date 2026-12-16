@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import { coolPages, inspiration, formatAdded } from '../data/coolPages';
+---
+
+<Base title="Cool Pages" description="A little corner of the human web: sites and pages I think are cool">
+  <p class="eyebrow">A personal collection</p>
+  <h1>Cool Pages 🌐</h1>
+  <p class="lede">
+    The web is better with people in it. These are pages I love: made by friends, coworkers, and
+    strangers who built something because they wanted it to exist.
+  </p>
+
+  <section class="section" aria-labelledby="where-it-started">
+    <div class="card tint-lavender inspo">
+      <p class="kicker mono">Where this all started</p>
+      <h2 id="where-it-started">
+        <a href={inspiration.url} target="_blank" rel="noopener">{inspiration.name}</a>
+      </h2>
+      <p>
+        <a href={inspiration.url} target="_blank" rel="noopener">{inspiration.name}</a> is the
+        personal site of my colleague <strong>{inspiration.by}</strong>, a {inspiration.role}. Seeing
+        him turn his corner of the internet into a home for experiments is what got me to revamp this
+        site and finally run with the pile of web app ideas I'd been sitting on.
+      </p>
+      <p>
+        This page is borrowed from his
+        <a href={inspiration.coolPagesUrl} target="_blank" rel="noopener">Cool Pages</a>, too. Go
+        wander his!
+      </p>
+      <div class="foot">
+        <a class="btn primary" href={inspiration.url} target="_blank" rel="noopener">Visit the404.us ↗</a>
+        <span class="mono">Added {formatAdded(inspiration.added)}</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="collection-title" id="collection">
+    <div class="section-head">
+      <h2 id="collection-title">The collection</h2>
+      <span class="mono">{coolPages.length} {coolPages.length === 1 ? 'page' : 'pages'}</span>
+    </div>
+    <div class="grid">
+      {
+        coolPages.map((p) => (
+          <a href={p.url} id={p.slug} class:list={['card', `tint-${p.color}`, 'page']} target="_blank" rel="noopener">
+            <div class="row">
+              <span class="pill">{p.kicker}</span>
+              <span class="emoji" aria-hidden="true">{p.emoji}</span>
+            </div>
+            <h3>{p.name}</h3>
+            {p.by && <p class="by">By {p.by}</p>}
+            <p class="desc">{p.description}</p>
+            <div class="meta">
+              <span class="mono">Added {formatAdded(p.added)}</span>
+              <span class="mono go">{p.cta} ↗</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <p class="more">There's a whole web out there. This corner will grow as I find more.</p>
+</Base>
+
+<style>
+  .inspo { padding: 2rem; }
+  .inspo h2 { margin: 0.25rem 0 0.75rem; font-size: clamp(2rem, 5vw, 2.8rem); }
+  .inspo h2 a { color: inherit; text-decoration: none; }
+  .inspo h2 a:hover { color: var(--accent); }
+  .inspo p { max-width: 62ch; }
+  .kicker { margin: 0; text-transform: uppercase; letter-spacing: 0.08em; }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  .page {
+    display: flex !important;
+    flex-direction: column;
+    min-height: 240px;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .emoji {
+    font-size: 3.2rem;
+    line-height: 1;
+    transition: transform 0.25s ease;
+  }
+  .page:hover .emoji { transform: rotate(-10deg) scale(1.12); }
+  h3 { margin: 0; padding-top: 1.25rem; font-size: 1.7rem; }
+  .by { margin: 0.2rem 0 0; font-weight: 500; }
+  .desc { margin: 0.75rem 0 0; color: var(--ink-soft); font-size: 0.97rem; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+  .go { font-weight: 600; color: var(--ink); }
+  .more { margin-top: 2.5rem; color: var(--ink-soft); }
+
+  @media (max-width: 560px) {
+    .inspo { padding: 1.4rem; }
+  }
+</style>
