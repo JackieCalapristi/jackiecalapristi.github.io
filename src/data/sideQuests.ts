@@ -85,6 +85,19 @@ export const quests: Quest[] = [
     color: 'butter',
   },
   {
+    slug: 'perfection-tracker',
+    name: 'A Stardew Valley Perfection Tracker',
+    emoji: '🌾',
+    tagline: 'A cozy, season-by-season checklist for perfection.',
+    description:
+      'Everything perfection asks for, sorted by season: crops, forage, fish, recipes, festivals, and a little birthday calendar for each season, all with the game’s own sprites. Ticks save in your browser. Built with Astro. A fan project, not affiliated with ConcernedApe.',
+    status: 'Built',
+    year: '2026',
+    tags: ['Stardew Valley', 'Checklist'],
+    url: 'https://jackiecalapristi.com/stardew-perfection-tracker/',
+    color: 'peach',
+  },
+  {
     slug: 'simple-tetris',
     name: 'Tetris',
     emoji: '🧱',
@@ -125,18 +138,6 @@ export const quests: Quest[] = [
     tags: ['React', 'API'],
     url: 'https://github.com/JackieCalapristi/tmdb-movies-app',
     color: 'sky',
-  },
-  {
-    slug: 'perfection-tracker',
-    name: 'Perfection Tracker',
-    emoji: '🌾',
-    tagline: 'A season-by-season checklist for Stardew Valley perfection.',
-    description:
-      'Every perfection requirement, grouped by season, with what you can do today and what you need to plan ahead for. Saves locally. A fan project, not affiliated with ConcernedApe.',
-    status: 'Planned',
-    tags: ['Games', 'Checklist'],
-    repo: 'perfection-tracker',
-    color: 'peach',
   },
   {
     slug: 'fire-calculators',
