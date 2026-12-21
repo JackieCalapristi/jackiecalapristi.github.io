@@ -28,7 +28,7 @@ export const quests: Quest[] = [
       'Everything perfection asks for, sorted by season: crops, forage, fish, recipes, festivals, and a little birthday calendar for each season, all with the game’s own sprites. Ticks save in your browser. Built with Astro. A fan project, not affiliated with ConcernedApe.',
     status: 'Built',
     year: '2026',
-    tags: ['Stardew Valley', 'Checklist'],
+    tags: ['Stardew', 'Checklist'],
     url: 'https://jackiecalapristi.com/stardew-perfection-tracker/',
     color: 'peach',
   },
@@ -96,6 +96,19 @@ export const quests: Quest[] = [
     tags: ['Astro', 'API'],
     url: 'https://talk-bird-to-me.netlify.app',
     color: 'sky',
+  },
+  {
+    slug: 'lifelines',
+    name: 'Lifelines',
+    emoji: '✨',
+    tagline: 'See how the chapters of your life line up.',
+    description:
+      'Add your life events (homes, schools, jobs, albums) and get a timeline back, with an age line if you add a birthday. Try it with Taylor Swift or Beyoncé, or paste in rows from a spreadsheet. Your data stays in your browser, even in share links. Built with React and TypeScript.',
+    status: 'Built',
+    year: '2026',
+    tags: ['Data viz', 'React'],
+    url: 'https://jackiecalapristi.com/life-event-timeline/',
+    color: 'butter',
   },
   {
     slug: 'simple-tetris',
