@@ -28,7 +28,7 @@ export const quests: Quest[] = [
       'Everything perfection asks for, sorted by season: crops, forage, fish, recipes, festivals, and a little birthday calendar for each season, all with the game’s own sprites. Ticks save in your browser. Built with Astro. A fan project, not affiliated with ConcernedApe.',
     status: 'Built',
     year: '2026',
-    tags: ['Stardew Valley', 'Checklist'],
+    tags: ['Stardew', 'Checklist'],
     url: 'https://jackiecalapristi.com/stardew-perfection-tracker/',
     color: 'peach',
   },
