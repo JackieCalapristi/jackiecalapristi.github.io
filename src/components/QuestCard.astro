@@ -29,10 +29,12 @@ const label = quest.status === 'Built' ? (quest.year ?? 'Built') : quest.status;
   <h3>{quest.name}</h3>
   <p class="tagline">{quest.tagline}</p>
   {big && <p class="desc">{quest.description}</p>}
-  <ul class="tags">
-    {quest.tags.map((t) => <li class="mono">#{t.toLowerCase().replace(/\s+/g, '-')}</li>)}
-    {external && <li class="mono source">{sourceLabel}</li>}
-  </ul>
+  <div class="foot">
+    <ul class="tags">
+      {quest.tags.map((t) => <li class="mono">#{t.toLowerCase().replace(/\s+/g, '-')}</li>)}
+    </ul>
+    {external && <span class="mono source">{sourceLabel}</span>}
+  </div>
 </a>
 
 <style>
@@ -59,14 +61,24 @@ const label = quest.status === 'Built' ? (quest.year ?? 'Built') : quest.status;
   .big h3 { font-size: 1.7rem; }
   .tagline { margin: 0; font-weight: 500; }
   .desc { margin: 0.75rem 0 0; color: var(--ink-soft); font-size: 0.97rem; }
-  .tags {
-    list-style: none;
+  /* Tags and the link share one line when they fit. When they don't, the tags stay
+     together and the link drops to its own line on the right. */
+  .foot {
     margin: auto 0 0;
     padding: 1rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 0.75rem;
+  }
+  .tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem 0.75rem;
   }
   .tags li { white-space: nowrap; }
-  .source { margin-left: auto; font-weight: 600; color: var(--ink); }
+  .source { margin-left: auto; white-space: nowrap; font-weight: 600; color: var(--ink); }
 </style>
