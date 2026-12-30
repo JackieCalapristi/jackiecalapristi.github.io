@@ -124,6 +124,19 @@ export const quests: Quest[] = [
     color: 'lavender',
   },
   {
+    slug: 'talk-mushroom-to-me',
+    name: 'Talk Mushroom To Me',
+    emoji: '🍄',
+    tagline: 'Wild mushrooms and their poisonous lookalikes.',
+    description:
+      'Fourteen matchups that put an edible mushroom beside the poisonous one it gets mistaken for, with the one check that tells them apart. Plus a quiz and mushrooms spotted near you. The third Talk To Me field guide, built with Astro on the iNaturalist API.',
+    status: 'Built',
+    year: '2026',
+    tags: ['Astro', 'API'],
+    url: 'https://jackiecalapristi.com/Talk-Mushroom-To-Me/',
+    color: 'pink',
+  },
+  {
     slug: 'lifelines',
     name: 'Lifelines',
     emoji: '✨',
