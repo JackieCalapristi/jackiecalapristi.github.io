@@ -103,7 +103,7 @@ export const quests: Quest[] = [
     emoji: '🏗️',
     tagline: 'System design interviews, drawn out.',
     description:
-      'Thirty-one classic interview questions, each with an architecture diagram, back-of-the-envelope math, API sketch and deep dives, plus cheat sheets for the building blocks, trade-offs and numbers worth memorizing. Each one links to a video of someone working through it. No framework, just plain JavaScript and SVG.',
+      'Thirty-one classic interview questions, each with an architecture diagram, back-of-the-envelope math, API sketch and deep dives, plus cheat sheets for the building blocks, trade-offs and numbers worth memorizing. Each one links to a video of someone working through it. No framework, just TypeScript and SVG.',
     status: 'Built',
     year: '2026',
     tags: ['Interview prep', 'Study guide'],
@@ -116,7 +116,7 @@ export const quests: Quest[] = [
     emoji: '🧩',
     tagline: 'Learn the patterns, one hint at a time.',
     description:
-      'Eighty classic coding interview problems grouped into seventeen patterns. Hints, the pattern and the solution unlock one layer at a time. Rate how each one went and it maps your weak spots, picks what to practice next and schedules reviews. Also has a pattern-spotting quiz and a timed mock screen. No framework, just plain JavaScript.',
+      'Eighty classic coding interview problems grouped into seventeen patterns. Hints, the pattern and the solution unlock one layer at a time. Rate how each one went and it maps your weak spots, picks what to practice next and schedules reviews. Also has a pattern-spotting quiz and a timed mock screen. No framework, just TypeScript.',
     status: 'Built',
     year: '2026',
     tags: ['Interview prep', 'Study guide'],
